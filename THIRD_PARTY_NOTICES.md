@@ -42,4 +42,10 @@ Full license texts, notices, model cards and upstream links are in voice/license
 - LibNMeCab 0.10.2 by Tsuyoshi Komuta, LGPL 2.1 or later. MyVoice loads the unmodified, replaceable DLL. MeCab by Taku Kudo and Nippon Telegraph and Telephone Corporation. See LibNMeCab-Notices.txt and LibNMeCab-LGPL.txt.
 - IPADIC via LibNMeCab.IpaDicBin 0.10.0, Nara Institute of Science and Technology. See voice/IpaDic/AUTHORS and COPYING for the ICOT terms.
 
-Windows, its installed voices, Microsoft Visual C++ Redistributable and virtual audio cable software are supplied separately. MyVoice ships no microphone driver. Third-party names identify their respective projects.
+Windows, its installed voices and the Microsoft Visual C++ Redistributable are supplied separately.
+
+## VB-CABLE
+
+[VB-CABLE](https://www.vb-cable.com/) is donationware by VB-Audio Software (Vincent Burel). Contributions are welcome.
+
+The Windows release includes the original, unmodified standard package in `extras/VBCABLE_Driver_Pack46.zip`. This optional driver has its own license. See the included `readme.txt` and [VB-Audio’s terms](https://vb-audio.com/Services/licensing.htm) for distribution and professional licensing requirements.

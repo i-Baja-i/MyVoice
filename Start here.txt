@@ -86,11 +86,15 @@ to Output. Preview still uses Playback. If both devices are the same, speech
 plays once. Stop or Esc stops both devices.
 
 For VB-CABLE, select CABLE Input in MyVoice and CABLE Output in chat.
-If you just connected a device, click Refresh. To test the cable, type a
-sentence and use Speak or Enter while watching the recording meter in Windows.
-Check the microphone is unmuted in Windows and in chat.
+If you need a cable, choose Set up VB-CABLE in Mic setup. Confirm the
+administrator prompt, click Install Driver in VB-Audio's installer and
+restart Windows. Check your default sound devices after restarting.
+VB-CABLE is optional donationware by VB-Audio. Contributions are welcome.
+https://www.vb-cable.com/
 
-The app does not install drivers or change Windows sound defaults.
+Click Refresh after connecting a device. Test output plays a voice sample
+through Output. Anyone in the call may hear it. Watch the recording meter
+in Windows and check that the microphone is unmuted in Windows and in chat.
 
 Privacy
 -------

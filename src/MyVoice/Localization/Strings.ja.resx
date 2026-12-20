@@ -265,6 +265,50 @@
     <value>この音声は別の方式です。eSpeak 対応の Piper 音声を選んでください。</value>
   </data>
 
+  <!-- Optional VB-CABLE setup -->
+  <data name="Cable.Confirm" xml:space="preserve">
+    <value>VB-Audio のインストーラーを開きますか？ 管理者権限が必要です。インストール後に Windows を再起動し、既定のオーディオ機器を確認してください。MyVoice が自動で再起動することはありません。</value>
+  </data>
+  <data name="Cable.Damaged" xml:space="preserve">
+    <value>VB-CABLE の検証に失敗しました。VB-Audio から再度ダウンロードしてください。</value>
+  </data>
+  <data name="Cable.Disabled" xml:space="preserve">
+    <value>VB-CABLE はインストール済みです。Windows のサウンド設定で CABLE Input と CABLE Output を有効にしてから更新してください。</value>
+  </data>
+  <data name="Cable.Download" xml:space="preserve">
+    <value>通話にはお使いのケーブルか、VB-Audio の VB-CABLE をご利用ください。寄付も歓迎しています。</value>
+  </data>
+  <data name="Cable.Existing" xml:space="preserve">
+    <value>VB-CABLE を使用できます。同じケーブルを使う他のアプリの音声も通話相手に聞こえる場合があります。</value>
+  </data>
+  <data name="Cable.Failed" xml:space="preserve">
+    <value>VB-CABLE のインストーラーを開けませんでした。</value>
+  </data>
+  <data name="Cable.Install" xml:space="preserve">
+    <value>VB-CABLE をセットアップ</value>
+  </data>
+  <data name="Cable.Optional" xml:space="preserve">
+    <value>ケーブルやミキサーをお持ちの場合は出力で選んでください。VB-Audio の VB-CABLE をインストールすることもできます。寄付も歓迎しています。</value>
+  </data>
+  <data name="Cable.Refresh" xml:space="preserve">
+    <value>VB-CABLE の状態を確認できませんでした。機器一覧を更新してください。</value>
+  </data>
+  <data name="Cable.Restart" xml:space="preserve">
+    <value>VB-CABLE をインストールした場合は Windows を再起動し、MyVoice の出力に CABLE Input、通話アプリのマイクに CABLE Output を選んでください。</value>
+  </data>
+  <data name="Cable.Running" xml:space="preserve">
+    <value>VB-Audio のインストーラーを開いています。</value>
+  </data>
+  <data name="Cable.Title" xml:space="preserve">
+    <value>仮想マイク（任意）</value>
+  </data>
+  <data name="Cable.Use" xml:space="preserve">
+    <value>VB-CABLE を使用</value>
+  </data>
+  <data name="Cable.Website" xml:space="preserve">
+    <value>VB-Audio のサイト</value>
+  </data>
+
   <!-- Microphone setup and local playback -->
   <data name="Mic.CableOutput" xml:space="preserve">
     <value>ケーブル出力 · 録音機器を確認</value>
@@ -330,7 +374,7 @@
     <value>再生デバイスが見つかりません。接続し直して一覧を更新するか、別のデバイスを選んでください。</value>
   </data>
   <data name="Mic.PlaybackTest" xml:space="preserve">
-    <value>「完了」を押し、メッセージを入力して Enter キーで出力を確認します。</value>
+    <value>選択した出力でサンプル音声を再生します。</value>
   </data>
   <data name="Mic.Refresh" xml:space="preserve">
     <value>更新</value>
@@ -339,7 +383,10 @@
     <value>チャットに送るには「出力」で {0} を選び、チャットアプリで対応するマイクを選んでください。</value>
   </data>
   <data name="Mic.TestInstructions" xml:space="preserve">
-    <value>Windows の録音設定を開き、「完了」を押してメッセージを送信します。マイクの横のメーターを確認してください。</value>
+    <value>Windows の録音設定でマイクのメーターを確認してください。通話相手にもサンプル音声が聞こえます。</value>
+  </data>
+  <data name="Mic.TestOutput" xml:space="preserve">
+    <value>出力をテスト</value>
   </data>
   <data name="Mic.TestTitle" xml:space="preserve">
     <value>音声をテスト</value>

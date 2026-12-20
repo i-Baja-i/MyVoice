@@ -1,4 +1,5 @@
 Group,File,SHA256,Url
+Cable,VBCABLE_Driver_Pack46.zip,BC44E8974191A5A2427D6C979E2DAB08DBB09925F3F435DFA2F0BA3E45B6EB90,https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack46.zip
 Source,sonic-source.zip,D7C5A715F574A4A2A5AFE970F489D3950BCD5229F1BED3F0E010A5413957EC20,https://codeload.github.com/waywardgeek/sonic/zip/fbf75c3d6d846bad3bb3d456cbc5d07d9fd8c104
 Runtime,mecab.zip,46EF1E1DAB007F8FB350FE730C1DFAC8EDE090ED7E812245CD271CCDB112A500,https://api.nuget.org/v3-flatcontainer/libnmecab/0.10.2/libnmecab.0.10.2.nupkg
 Runtime,ipadic.zip,275B9B15A7191B639C7F20FAC93B3A8FC6AF1C300A8D596A8396C6D6AA396A83,https://api.nuget.org/v3-flatcontainer/libnmecab.ipadicbin/0.10.0/libnmecab.ipadicbin.0.10.0.nupkg

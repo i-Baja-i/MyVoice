@@ -12,6 +12,7 @@ settings.xml.*
 *.exe
 *.dll
 /*.zip
+VBCABLE_Driver_Pack*.zip
 /SHA256SUMS.txt
 *.wav
 /English accent samples/

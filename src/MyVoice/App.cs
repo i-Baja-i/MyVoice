@@ -100,7 +100,7 @@ namespace MyVoice
             Click("Speak", Submit);
             Click("Stop", Stop);
             Click("Repeat", () => Send(last));
-            Click("Preview", Preview);
+            Click("Preview", () => Preview(false));
 
             Click("Words", () =>
             {
@@ -261,6 +261,11 @@ namespace MyVoice
             Button("Repeat").IsEnabled = last != "";
             Button("Preview").IsEnabled = !busy && SelectedVoice != null && SelectedPlayback != null && playbackVolume.Value > 0;
             Button("Setup").IsEnabled = !busy;
+            Button("TestOutput").IsEnabled = busy || (SelectedVoice != null && SelectedOutput != null && volume.Value > 0);
+            Button("TestOutput").Content = TextFor(busy ? "Home.Stop" : "Mic.TestOutput");
+            Button("CableAction").IsEnabled = !busy && !installingCable;
+            Button("Refresh").IsEnabled = !busy && !installingCable;
+            output.IsEnabled = playback.IsEnabled = !busy;
             UpdateNavigation();
             volume.IsEnabled = !busy;
             playbackVolume.IsEnabled = !busy;
@@ -273,14 +278,16 @@ namespace MyVoice
             Get<Panel>("TitleMenu").Visibility = visible ? Visibility.Visible : Visibility.Hidden;
         }
 
-        void Preview()
+        void Preview(bool testOutput)
         {
-            if (active != "" || SelectedVoice == null || SelectedPlayback == null) return;
+            var device = testOutput ? SelectedOutput : SelectedPlayback;
+            int level = testOutput ? prefs.Volume : prefs.PlaybackVolume;
+            if (active != "" || SelectedVoice == null || device == null || level <= 0) return;
             previewing = true;
             active = SelectedVoice.PreviewText;
             try
             {
-                speech.Start(SelectedVoice.PreviewSpeech, SelectedVoice, SelectedPlayback, prefs.Speed, prefs.PlaybackVolume, preview: true);
+                speech.Start(SelectedVoice.PreviewSpeech, SelectedVoice, device, prefs.Speed, level, preview: true);
                 timer.Start();
                 UpdateStatus();
             }

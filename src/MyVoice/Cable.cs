@@ -90,14 +90,14 @@ namespace MyVoice
             finally { PropVariantClear(ref v); }
         }
 
-        internal static List<AudioDevice> List(int flow)
+        internal static List<AudioDevice> List(int flow, int states = 1)
         {
             var result = new List<AudioDevice>();
             var devices = (Devices)new Enumerator();
             Collection list = null;
             try
             {
-                devices.EnumAudioEndpoints(flow, 1, out list);
+                devices.EnumAudioEndpoints(flow, states, out list);
                 int n;
                 list.GetCount(out n);
                 for (int i = 0; i < n; i++)
@@ -124,6 +124,14 @@ namespace MyVoice
             return result;
         }
 
+        internal static bool IsStandardCable(AudioDevice device)
+        {
+            // A+B, C+D and VoiceMeeter have their own endpoints and installers.
+            const string adapter = "VB-Audio Virtual Cable";
+            return String.Equals(device.Adapter, adapter, StringComparison.OrdinalIgnoreCase) ||
+                device.Name.EndsWith("(" + adapter + ")", StringComparison.OrdinalIgnoreCase);
+        }
+
         internal static bool IsCable(string name)
         {
             return !String.IsNullOrEmpty(name) &&
@@ -134,6 +142,11 @@ namespace MyVoice
 
         internal static string Match(AudioDevice output, List<AudioDevice> inputs)
         {
+            if (IsStandardCable(output))
+            {
+                var standard = inputs.Where(IsStandardCable).ToList();
+                return standard.Count == 1 ? standard[0].Name : null;
+            }
             var same = inputs.Find(d => d.Name == output.Name);
             if (same != null) return same.Name;
             var candidates = inputs.Where(d => !String.IsNullOrEmpty(output.Adapter) && d.Adapter == output.Adapter).ToList();

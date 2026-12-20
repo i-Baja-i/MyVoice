@@ -4,7 +4,7 @@ MyVoice is a free text-to-speech app for Windows. Type a message to hear it on y
 
 ## Download for Windows x64
 
-[Download MyVoice-Windows.zip](https://github.com/i-Baja-i/MyVoice/releases/latest/download/MyVoice-Windows.zip) from the [latest release](https://github.com/i-Baja-i/MyVoice/releases/latest). Extract the entire ZIP to an empty folder and open `MyVoice.exe`. Keep the files together. All 22 voice options are included and speech works offline.
+Download the **Windows x64** ZIP from the [latest release](https://github.com/i-Baja-i/MyVoice/releases/latest). Extract the entire ZIP to an empty folder and open `MyVoice.exe`. Keep the files together. All 22 voice options are included and speech works offline.
 
 MyVoice needs .NET Framework 4.8 and the [Microsoft Visual C++ x64 runtime](https://aka.ms/vc14/vc_redist.x64.exe). For calls, set up a virtual audio cable as described [below](#speak-in-a-call). You can use speakers or headphones without a cable.
 
@@ -20,14 +20,24 @@ For a Release build, run `msbuild MyVoice.sln /p:Configuration=Release /p:Platfo
 
 ## Speak in a call
 
-Open **Mic setup**. Choose your headphones under **Playback** and the cable under **Output**. Then select the cable’s recording device in your chat app.
+Open **Mic setup**. Choose your headphones under **Playback** and your cable or mixer under **Output**. If you already use VB-CABLE, click **Use VB-CABLE** or select **CABLE Input**. In your chat app, select the cable’s recording device as your microphone.
 
 | Device | MyVoice output | Microphone in chat |
 | --- | --- | --- |
 | Virtual Audio Cable | Line 1 | Line 1 |
 | VB-CABLE | CABLE Input | CABLE Output |
 
-MyVoice lists active Windows playback devices, including mixers. It doesn't install a driver or change your Windows defaults. Click **Refresh** if you connected a device while setup was open.
+Click **Refresh** after connecting a device. **Test output** plays a sample through **Output**. Anyone in your call may hear it. **Preview** on the home screen plays through **Playback** instead.
+
+### Need a cable?
+
+Starting with 1.1.0, the Windows ZIP includes the original [VB-CABLE](https://www.vb-cable.com/) package from VB-Audio. It's optional donationware. Contributions are welcome.
+
+1. In **Mic setup**, click **Set up VB-CABLE** and confirm to open VB-Audio’s installer. Windows will ask for administrator permission.
+2. Choose **Install Driver** in the installer, then restart Windows. Check that Windows still uses your usual speakers and microphone by default.
+3. Reopen **Mic setup**, choose **CABLE Input** under **Output**, then select **CABLE Output** as the microphone in your chat app.
+
+If you built MyVoice yourself or use 1.0.0, you can [download VB-CABLE from VB-Audio](https://vb-audio.com/Cable/index.htm).
 
 **Output volume** controls what you send. **Playback volume** controls previews and the copy you hear when **Hear myself** is checked. Set a slider to zero to mute that route. If both routes use the same device, speech plays once.
 

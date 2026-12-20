@@ -29,7 +29,10 @@ namespace MyVoice
         {
             Click("Setup", OpenMicSetup);
             Click("Done", () => Page("Home"));
-            Click("Refresh", () => RefreshDevices(outputsOnly: true));
+            Click("Refresh", RefreshSetup);
+            Click("CableAction", CableAction);
+            Click("CableSite", () => Open(CableInstaller.Website, ""));
+            Click("TestOutput", () => { if (timer.IsEnabled) Stop(); else Preview(true); });
             Click("Recording", () => Open(Path.Combine(Environment.SystemDirectory, "control.exe"), "mmsys.cpl,,1"));
 
             output.SelectionChanged += AudioSelectionChanged;
@@ -56,12 +59,118 @@ namespace MyVoice
             if (SelectedOutput != null) prefs.Output = SelectedOutput.Id;
             if (SelectedPlayback != null) prefs.Playback = SelectedPlayback.Id;
             UpdateRoute();
+            ShowCableOptions();
         }
 
         void OpenMicSetup()
         {
-            RefreshDevices(outputsOnly: true);
             Page("Settings");
+            RefreshSetup();
+        }
+
+        bool installingCable;
+        bool cableInstalled;
+        bool cableCheckFailed;
+        bool multipleCables;
+        AudioDevice suggestedCable;
+
+        void RefreshSetup()
+        {
+            RefreshDevices(outputsOnly: true);
+            suggestedCable = null;
+            cableCheckFailed = output.ItemsSource == null || speech.CableError != null;
+            if (!cableCheckFailed)
+            {
+                try
+                {
+                    var devices = speech.Outputs.Where(Cable.IsStandardCable).ToList();
+                    var paired = devices.Where(d => d.RecordingName != null).ToList();
+                    // Newer versions expose both CABLE Input and a separate 16-channel output.
+                    var preferred = paired.Where(d => d.Name.StartsWith("CABLE Input (",
+                        StringComparison.OrdinalIgnoreCase)).ToList();
+                    suggestedCable = paired.Count == 1 ? paired[0] : preferred.Count == 1 ? preferred[0] : null;
+                    multipleCables = paired.Count > 1 && suggestedCable == null;
+                    cableInstalled = devices.Count != 0 || CableInstaller.Installed() ||
+                        Cable.List(0, 2 | 8).Any(Cable.IsStandardCable) ||
+                        Cable.List(1, 1 | 2 | 8).Any(Cable.IsStandardCable);
+                }
+                catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException ||
+                    ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is IOException)
+                {
+                    cableCheckFailed = true;
+                }
+            }
+            ShowCableOptions();
+        }
+
+        void ShowCableOptions()
+        {
+            var action = Button("CableAction");
+            bool selected = SelectedOutput != null && Cable.IsStandardCable(SelectedOutput) &&
+                SelectedOutput.RecordingName != null;
+            Get<Border>("CablePanel").Visibility = selected ? Visibility.Collapsed : Visibility.Visible;
+            string hint;
+            action.Visibility = Visibility.Collapsed;
+            if (installingCable) hint = "Cable.Running";
+            else if (cableCheckFailed) hint = "Cable.Refresh";
+            else if (suggestedCable != null)
+            {
+                hint = "Cable.Existing";
+                action.Content = TextFor("Cable.Use");
+                action.Visibility = Visibility.Visible;
+            }
+            else if (multipleCables) hint = "Cable.Existing";
+            else if (cableInstalled) hint = "Cable.Disabled";
+            else if (CableInstaller.Bundled)
+            {
+                hint = "Cable.Optional";
+                action.Content = TextFor("Cable.Install");
+                action.Visibility = Visibility.Visible;
+            }
+            else hint = "Cable.Download";
+            Label("CableNotice").Text = TextFor(hint);
+        }
+
+        async void CableAction()
+        {
+            if (installingCable || timer.IsEnabled || cableCheckFailed) return;
+            var suggested = suggestedCable;
+            RefreshSetup();
+            if (cableCheckFailed) return;
+            if (suggested != null)
+            {
+                if (suggestedCable != null && suggestedCable.Id == suggested.Id)
+                    output.SelectedItem = suggestedCable;
+                return;
+            }
+            if (cableInstalled || !CableInstaller.Bundled) return;
+
+            if (MessageBox.Show(Window, TextFor("Cable.Confirm"), "VB-CABLE", MessageBoxButton.YesNo,
+                MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+
+            RefreshSetup();
+            if (cableInstalled || cableCheckFailed) return;
+            installingCable = true;
+            ShowCableOptions();
+            UpdateStatus();
+            try
+            {
+                bool launched = await CableInstaller.Launch();
+                MessageBox.Show(Window, TextFor(launched ? "Cable.Restart" : "Cable.Damaged"), "VB-CABLE");
+            }
+            catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223)
+            {
+                // The user declined the Windows permission prompt.
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(Window, TextFor("Cable.Failed") + "\n\n" + ex.Message, "VB-CABLE");
+            }
+            finally
+            {
+                installingCable = false;
+                RefreshSetup();
+            }
         }
 
         void Open(string path, string args)
