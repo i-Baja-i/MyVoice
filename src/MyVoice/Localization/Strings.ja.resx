@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+
+  <!-- About and licenses -->
+  <data name="About.Credits" xml:space="preserve">
+    <value>クレジット</value>
+  </data>
+  <data name="About.Folder" xml:space="preserve">
+    <value>ライセンスファイル</value>
+  </data>
+  <data name="About.Summary" xml:space="preserve">
+    <value>MyVoice は GPL バージョン 3 以降の自由ソフトウェアです。音声とライブラリにはそれぞれの利用条件があります。</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>アプリ情報とライセンス</value>
+  </data>
+
+  <!-- Shared actions -->
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Common.Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Common.Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+
+  <!-- Window header -->
+  <data name="Header.AlwaysOnTop" xml:space="preserve">
+    <value>常に手前に表示</value>
+  </data>
+  <data name="Header.Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Header.Maximize" xml:space="preserve">
+    <value>最大化</value>
+  </data>
+  <data name="Header.Minimize" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="Header.Pin" xml:space="preserve">
+    <value>固定</value>
+  </data>
+  <data name="Header.PinHint" xml:space="preserve">
+    <value>常に手前に表示</value>
+  </data>
+  <data name="Header.Pronunciation" xml:space="preserve">
+    <value>発音</value>
+  </data>
+  <data name="Header.Restore" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Header.Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Header.Themes" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="Header.Unpin" xml:space="preserve">
+    <value>解除</value>
+  </data>
+
+  <!-- Typing and playback -->
+  <data name="Home.Current" xml:space="preserve">
+    <value>再生中</value>
+  </data>
+  <data name="Home.DraftHint" xml:space="preserve">
+    <value>話したいことを入力…</value>
+  </data>
+  <data name="Home.DraftLabel" xml:space="preserve">
+    <value>話したいことを入力</value>
+  </data>
+  <data name="Home.EditPresets" xml:space="preserve">
+    <value>定型文を編集</value>
+  </data>
+  <data name="Home.Enqueue" xml:space="preserve">
+    <value>待機列に追加</value>
+  </data>
+  <data name="Home.EnterHint" xml:space="preserve">
+    <value>Enter で読み上げ   ·   Shift + Enter で改行</value>
+  </data>
+  <data name="Home.HearMyself" xml:space="preserve">
+    <value>自分でも聞く</value>
+  </data>
+  <data name="Home.HearMyselfHint" xml:space="preserve">
+    <value>再生デバイスでもメッセージを聞く</value>
+  </data>
+  <data name="Home.MicSetup" xml:space="preserve">
+    <value>マイク設定</value>
+  </data>
+  <data name="Home.NormalSpeed" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="Home.OutputVolume" xml:space="preserve">
+    <value>出力音量</value>
+  </data>
+  <data name="Home.PlaybackVolume" xml:space="preserve">
+    <value>再生音量</value>
+  </data>
+  <data name="Home.Presets" xml:space="preserve">
+    <value>定型文</value>
+  </data>
+  <data name="Home.Preview" xml:space="preserve">
+    <value>試聴</value>
+  </data>
+  <data name="Home.PreviewHint" xml:space="preserve">
+    <value>音声サンプルを試聴</value>
+  </data>
+  <data name="Home.Queued" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="Home.QueueFull" xml:space="preserve">
+    <value>待機列がいっぱいです。読み上げが終わるまで待つか、Esc を押してください。</value>
+  </data>
+  <data name="Home.Repeat" xml:space="preserve">
+    <value>繰り返す</value>
+  </data>
+  <data name="Home.RepeatHint" xml:space="preserve">
+    <value>直前の文を繰り返す (Ctrl + R)</value>
+  </data>
+  <data name="Home.Speak" xml:space="preserve">
+    <value>読み上げ</value>
+  </data>
+  <data name="Home.SpeakHint" xml:space="preserve">
+    <value>メッセージを読み上げる (Enter)</value>
+  </data>
+  <data name="Home.Speed" xml:space="preserve">
+    <value>速度</value>
+  </data>
+  <data name="Home.Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Home.StopHint" xml:space="preserve">
+    <value>読み上げを止めて待機中の文を消す (Esc)</value>
+  </data>
+  <data name="Home.Voice" xml:space="preserve">
+    <value>音声</value>
+  </data>
+
+  <!-- Voice and queue status -->
+  <data name="Status.CheckMic" xml:space="preserve">
+    <value>マイク確認</value>
+  </data>
+  <data name="Status.LocalOnly" xml:space="preserve">
+    <value>ローカル</value>
+  </data>
+  <data name="Status.Muted" xml:space="preserve">
+    <value>消音</value>
+  </data>
+  <data name="Status.NoVoice" xml:space="preserve">
+    <value>音声なし</value>
+  </data>
+  <data name="Status.Preparing" xml:space="preserve">
+    <value>準備中</value>
+  </data>
+  <data name="Status.PlaybackOnly" xml:space="preserve">
+    <value>再生のみ</value>
+  </data>
+  <data name="Status.Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="Status.SetupNeeded" xml:space="preserve">
+    <value>要設定</value>
+  </data>
+  <data name="Status.Speaking" xml:space="preserve">
+    <value>読み上げ中</value>
+  </data>
+
+  <!-- Interface and voice languages -->
+  <data name="Languages.All" xml:space="preserve">
+    <value>すべての言語</value>
+  </data>
+  <data name="Languages.AppLanguage" xml:space="preserve">
+    <value>表示言語</value>
+  </data>
+  <data name="Languages.English" xml:space="preserve">
+    <value>英語</value>
+  </data>
+  <data name="Languages.Female" xml:space="preserve">
+    <value>女</value>
+  </data>
+  <data name="Languages.FilterHint" xml:space="preserve">
+    <value>選んだ言語の音声が一覧に表示されます。翻訳は行わないので、その言語で入力してください。</value>
+  </data>
+  <data name="Languages.Japanese" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="Languages.JapaneseAccent" xml:space="preserve">
+    <value>日本語訛り</value>
+  </data>
+  <data name="Languages.Male" xml:space="preserve">
+    <value>男</value>
+  </data>
+  <data name="Languages.OpenHint" xml:space="preserve">
+    <value>言語の選択と音声の追加</value>
+  </data>
+  <data name="Languages.Russian" xml:space="preserve">
+    <value>ロシア語</value>
+  </data>
+  <data name="Languages.RussianAccent" xml:space="preserve">
+    <value>ロシア語訛り</value>
+  </data>
+  <data name="Languages.Spanish" xml:space="preserve">
+    <value>スペイン語</value>
+  </data>
+  <data name="Languages.VoiceLanguage" xml:space="preserve">
+    <value>音声の言語</value>
+  </data>
+
+  <!-- Piper voice packs -->
+  <data name="Packs.Added" xml:space="preserve">
+    <value>{0} を選択しました。完了後に試聴できます。</value>
+  </data>
+  <data name="Packs.Browse" xml:space="preserve">
+    <value>音声を探す ↗</value>
+  </data>
+  <data name="Packs.BrowseHint" xml:space="preserve">
+    <value>ブラウザーで Piper の音声一覧を開く</value>
+  </data>
+  <data name="Packs.Checking" xml:space="preserve">
+    <value>音声を確認中…</value>
+  </data>
+  <data name="Packs.ChooseModel" xml:space="preserve">
+    <value>モデルを選択…</value>
+  </data>
+  <data name="Packs.Duplicate" xml:space="preserve">
+    <value>追加済みです。ファイルを変更した場合は一度削除してください。</value>
+  </data>
+  <data name="Packs.Empty" xml:space="preserve">
+    <value>追加した音声はありません。選んだファイルは移動しないでください。</value>
+  </data>
+  <data name="Packs.FileDialog" xml:space="preserve">
+    <value>Piper の音声モデルを選択</value>
+  </data>
+  <data name="Packs.Installed" xml:space="preserve">
+    <value>追加した音声</value>
+  </data>
+  <data name="Packs.Instructions" xml:space="preserve">
+    <value>信頼できる配布元の eSpeak 対応 Piper 音声を使ってください。.onnx と .onnx.json を同じフォルダーに保存し、.onnx を選びます。</value>
+  </data>
+  <data name="Packs.InvalidModel" xml:space="preserve">
+    <value>Piper モデルと対応する .onnx.json を確認してください。</value>
+  </data>
+  <data name="Packs.MissingConfig" xml:space="preserve">
+    <value>{0} をモデルと同じフォルダーに保存してください。</value>
+  </data>
+  <data name="Packs.Removed" xml:space="preserve">
+    <value>MyVoice から削除しました。元のファイルは残っています。</value>
+  </data>
+  <data name="Packs.Speakers" xml:space="preserve">
+    <value>{0} 人</value>
+  </data>
+  <data name="Packs.Title" xml:space="preserve">
+    <value>Piper の音声を追加</value>
+  </data>
+  <data name="Packs.Unavailable" xml:space="preserve">
+    <value>ファイルなし</value>
+  </data>
+  <data name="Packs.Unsupported" xml:space="preserve">
+    <value>この音声は別の方式です。eSpeak 対応の Piper 音声を選んでください。</value>
+  </data>
+
+  <!-- Microphone setup and local playback -->
+  <data name="Mic.CableOutput" xml:space="preserve">
+    <value>ケーブル出力 · 録音機器を確認</value>
+  </data>
+  <data name="Mic.ChatHint" xml:space="preserve">
+    <value>チャットアプリでこのマイクを選んでください。</value>
+  </data>
+  <data name="Mic.ChatInput" xml:space="preserve">
+    <value>通話アプリで選ぶマイク</value>
+  </data>
+  <data name="Mic.CheckCable" xml:space="preserve">
+    <value>ケーブルの録音機器を確認</value>
+  </data>
+  <data name="Mic.DefaultWarning" xml:space="preserve">
+    <value>マイク設定の「再生」でヘッドホンかスピーカーを選んでください。</value>
+  </data>
+  <data name="Mic.Instructions" xml:space="preserve">
+    <value>「出力」はメッセージの送信先です。「試聴」と「自分でも聞く」には「再生」を使います。</value>
+  </data>
+  <data name="Mic.LocalOption" xml:space="preserve">
+    <value>Windows の既定のデバイス</value>
+  </data>
+  <data name="Mic.LocalPlayback" xml:space="preserve">
+    <value>ローカル再生</value>
+  </data>
+  <data name="Mic.LocalTitle" xml:space="preserve">
+    <value>この PC で再生</value>
+  </data>
+  <data name="Mic.MissingHint" xml:space="preserve">
+    <value>機器を再接続して更新するか、別の出力を選びます。</value>
+  </data>
+  <data name="Mic.MissingInputHint" xml:space="preserve">
+    <value>通話アプリで対応する録音デバイスを選択します。表示されない場合は Windows で有効にして更新してください。</value>
+  </data>
+  <data name="Mic.MissingTitle" xml:space="preserve">
+    <value>保存した出力がありません</value>
+  </data>
+  <data name="Mic.MonitorDisabledHint" xml:space="preserve">
+    <value>マイク設定で出力と再生に別々のデバイスを選んでください。</value>
+  </data>
+  <data name="Mic.MonitorEnabledHint" xml:space="preserve">
+    <value>ここでも再生</value>
+  </data>
+  <data name="Mic.NoCableHint" xml:space="preserve">
+    <value>Windows の既定の出力を使用中です。チャットでは上で仮想ケーブルやミキサーを選び、チャット側で対応する録音デバイスを選んでください。</value>
+  </data>
+  <data name="Mic.NoOutput" xml:space="preserve">
+    <value>出力なし · マイク設定を確認</value>
+  </data>
+  <data name="Mic.OpenRecording" xml:space="preserve">
+    <value>Windows の録音設定を開く</value>
+  </data>
+  <data name="Mic.Output" xml:space="preserve">
+    <value>出力</value>
+  </data>
+  <data name="Mic.Playback" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="Mic.PlaybackHint" xml:space="preserve">
+    <value>ヘッドホンやスピーカーでは自分だけに音声が再生されます。仮想ミキサーを使う場合は、チャット側で対応する録音デバイスをマイクに設定してください。</value>
+  </data>
+  <data name="Mic.PlaybackMissing" xml:space="preserve">
+    <value>再生デバイスが見つかりません。接続し直して一覧を更新するか、別のデバイスを選んでください。</value>
+  </data>
+  <data name="Mic.PlaybackTest" xml:space="preserve">
+    <value>「完了」を押し、メッセージを入力して Enter キーで出力を確認します。</value>
+  </data>
+  <data name="Mic.Refresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Mic.SelectCableHint" xml:space="preserve">
+    <value>チャットに送るには「出力」で {0} を選び、チャットアプリで対応するマイクを選んでください。</value>
+  </data>
+  <data name="Mic.TestInstructions" xml:space="preserve">
+    <value>Windows の録音設定を開き、「完了」を押してメッセージを送信します。マイクの横のメーターを確認してください。</value>
+  </data>
+  <data name="Mic.TestTitle" xml:space="preserve">
+    <value>音声をテスト</value>
+  </data>
+  <data name="Mic.WindowsOutput" xml:space="preserve">
+    <value>Windows の既定の出力</value>
+  </data>
+
+  <!-- Phrases and keyboard shortcuts -->
+  <data name="Presets.AppOnly" xml:space="preserve">
+    <value>{0} は使用できません。ショートカットは MyVoice 内でのみ使えます。</value>
+  </data>
+  <data name="Presets.Assign" xml:space="preserve">
+    <value>キーを設定</value>
+  </data>
+  <data name="Presets.Background" xml:space="preserve">
+    <value>他のアプリを使用中もショートカットを有効にする</value>
+  </data>
+  <data name="Presets.Capture" xml:space="preserve">
+    <value>キーを押す…</value>
+  </data>
+  <data name="Presets.CaptureHint" xml:space="preserve">
+    <value>Esc で中止、Backspace で解除します。</value>
+  </data>
+  <data name="Presets.Clear" xml:space="preserve">
+    <value>消去</value>
+  </data>
+  <data name="Presets.ClearHint" xml:space="preserve">
+    <value>定型文 {0} のキーを解除</value>
+  </data>
+  <data name="Presets.Conflict" xml:space="preserve">
+    <value>Windows で {0} を使えません。別のキーを選ぶか、バックグラウンド使用をオフにしてください。</value>
+  </data>
+  <data name="Presets.Duplicate" xml:space="preserve">
+    <value>定型文 {0} が使用中です。別のキーを選んでください。</value>
+  </data>
+  <data name="Presets.EmptyPhrase" xml:space="preserve">
+    <value>すべての欄に定型文を入力してください。</value>
+  </data>
+  <data name="Presets.Instructions" xml:space="preserve">
+    <value>「キーを設定」を押し、Ctrl + 1 などの組み合わせ、ファンクションキー、テンキーのいずれかを押します。未設定でもクリックで使えます。</value>
+  </data>
+  <data name="Presets.ModifierRequired" xml:space="preserve">
+    <value>Ctrl または Alt と組み合わせるか、ファンクションキーかテンキーを使います。</value>
+  </data>
+  <data name="Presets.Phrase" xml:space="preserve">
+    <value>定型文</value>
+  </data>
+  <data name="Presets.ReservedKey" xml:space="preserve">
+    <value>このキーは入力または操作に使います。別のキーを選んでください。</value>
+  </data>
+  <data name="Presets.Save" xml:space="preserve">
+    <value>定型文を保存</value>
+  </data>
+  <data name="Presets.Shortcut" xml:space="preserve">
+    <value>ショートカット</value>
+  </data>
+  <data name="Presets.ShortcutHint" xml:space="preserve">
+    <value>定型文 {0} のキー、{1}</value>
+  </data>
+  <data name="Presets.WindowsKey" xml:space="preserve">
+    <value>Windows キーなしで指定してください。</value>
+  </data>
+
+  <!-- Default quick phrases follow the voice language. User edits are kept separately. -->
+  <data name="Quick.Yes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="Quick.No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="Quick.Wait" xml:space="preserve">
+    <value>少し待ってください</value>
+  </data>
+  <data name="Quick.Thanks" xml:space="preserve">
+    <value>ありがとう</value>
+  </data>
+  <data name="Quick.Typing" xml:space="preserve">
+    <value>入力中です</value>
+  </data>
+  <data name="Quick.Repeat" xml:space="preserve">
+    <value>もう一度お願い</value>
+  </data>
+
+  <!-- Pronunciation editor -->
+  <data name="Pronunciation.Example" xml:space="preserve">
+    <value>weirbo = weir beau     ·     英語の「beau」は「bow tie」の「bow」と同じ音です。</value>
+  </data>
+  <data name="Pronunciation.Instructions" xml:space="preserve">
+    <value>1 行に 1 件ずつ、左に単語、右に読み方を入力します。大文字・小文字は区別せず、単語全体に適用します。</value>
+  </data>
+  <data name="Pronunciation.InvalidRule" xml:space="preserve">
+    <value>1 行ごとに「単語 = 読み方」を入力してください。</value>
+  </data>
+  <data name="Pronunciation.Rules" xml:space="preserve">
+    <value>発音ルール</value>
+  </data>
+  <data name="Pronunciation.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+
+  <!-- Colors and background images -->
+  <data name="Themes.Background" xml:space="preserve">
+    <value>ホーム画面の背景</value>
+  </data>
+  <data name="Themes.Blue" xml:space="preserve">
+    <value>青</value>
+  </data>
+  <data name="Themes.ChooseImage" xml:space="preserve">
+    <value>画像を選択…</value>
+  </data>
+  <data name="Themes.Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Themes.FileDialog" xml:space="preserve">
+    <value>背景画像を選択</value>
+  </data>
+  <data name="Themes.Green" xml:space="preserve">
+    <value>緑</value>
+  </data>
+  <data name="Themes.Instructions" xml:space="preserve">
+    <value>アプリ全体の色を選びます。</value>
+  </data>
+  <data name="Themes.InvalidImage" xml:space="preserve">
+    <value>画像を開けません。別の PNG、JPG、BMP を選択してください。</value>
+  </data>
+  <data name="Themes.Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Themes.LocationHint" xml:space="preserve">
+    <value>元の画像はこの PC 上で移動せずに保管してください。</value>
+  </data>
+  <data name="Themes.NoImage" xml:space="preserve">
+    <value>画像未選択</value>
+  </data>
+  <data name="Themes.Pink" xml:space="preserve">
+    <value>ピンク</value>
+  </data>
+  <data name="Themes.Purple" xml:space="preserve">
+    <value>紫</value>
+  </data>
+  <data name="Themes.Red" xml:space="preserve">
+    <value>赤</value>
+  </data>
+  <data name="Themes.Strength" xml:space="preserve">
+    <value>画像の濃さ</value>
+  </data>
+
+  <!-- Application errors -->
+  <data name="Errors.Playback" xml:space="preserve">
+    <value>再生できませんでした。マイク設定を確認して更新してください。待機列を消去しました。</value>
+  </data>
+  <data name="Errors.Save" xml:space="preserve">
+    <value>設定を保存できませんでした。</value>
+  </data>
+  <data name="Errors.Speech" xml:space="preserve">
+    <value>Windows 音声が使えません。音声を確認して更新してください。</value>
+  </data>
+</root>

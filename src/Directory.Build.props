@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <RepoRoot>$(MSBuildThisFileDirectory)..\</RepoRoot>
+    <BuildTool>$(RepoRoot)build\tools\$(Configuration)\MyVoice.Build.exe</BuildTool>
+    <AppDir>$(RepoRoot)build\bin\$(Configuration)\</AppDir>
+    <GeneratedDir>$(RepoRoot)build\obj\Resources\$(Configuration)\</GeneratedDir>
+  </PropertyGroup>
+  <Target Name="BuildMyVoiceTools" Condition="'$(DesignTimeBuild)' != 'true'">
+    <MSBuild Projects="$(RepoRoot)tools\Build\Build.csproj" Targets="Build"
+             Properties="Configuration=$(Configuration);Platform=x64" />
+  </Target>
+</Project>

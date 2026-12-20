@@ -1,0 +1,31 @@
+name: Build Windows release files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: microsoft/setup-msbuild@v3
+        with:
+          msbuild-architecture: x64
+      - name: Build and package MyVoice
+        shell: cmd
+        run: msbuild Release.proj /m
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MyVoice-release
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            build/release/MyVoice-Windows.zip
+            build/release/MyVoice-Source.zip
+            build/release/SHA256SUMS.txt

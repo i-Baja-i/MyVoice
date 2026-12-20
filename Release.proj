@@ -1,0 +1,13 @@
+<Project DefaultTargets="Package" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ReleaseProperties>Configuration=Release;Platform=x64</ReleaseProperties>
+    <AppDir>$(MSBuildThisFileDirectory)build\bin\Release</AppDir>
+  </PropertyGroup>
+  <Target Name="Package">
+    <MSBuild Projects="MyVoice.sln" Targets="Build" Properties="$(ReleaseProperties)" />
+    <MSBuild Projects="src\MyVoice\MyVoice.csproj" Targets="Build"
+             Properties="$(ReleaseProperties);GenerateSamples=true" />
+    <Exec WorkingDirectory="$(AppDir)" Command="&quot;$(AppDir)\GenerateSamples.exe&quot;" />
+    <Exec Command="build\tools\Release\MyVoice.Build.exe package" />
+  </Target>
+</Project>

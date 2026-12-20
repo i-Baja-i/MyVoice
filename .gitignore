@@ -1,0 +1,46 @@
+# Personal settings and local copies
+settings.xml
+settings.xml.*
+*.onnx
+
+# Local builds and downloads
+/build/
+/tests/
+/driver/
+/dist/
+/upstream/
+*.exe
+*.dll
+/*.zip
+/SHA256SUMS.txt
+*.wav
+/English accent samples/
+.vs/
+.vscode/
+bin/
+obj/
+*.exe.config
+*.ilk
+*.ipch
+*.aps
+*.user
+*.suo
+*.pdb
+*.obj
+*.log
+.env
+.env.*
+*.pfx
+*.key
+*.pem
+
+# Only track the reviewed voice metadata and licenses.
+/voice/*
+!/voice/licenses/
+!/voice/MODEL_CARD.txt
+!/voice/en_US-ljspeech-high.onnx.json
+!/voice/ru_RU-natasha-medium.onnx.json
+!/voice/ru_RU-natasha-medium.onnx.ru.json
+!/voice/ru_RU-denis-medium.onnx.json
+/voice/licenses/*
+!/voice/licenses/*.txt
