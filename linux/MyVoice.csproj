@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
+    <RootNamespace>MyVoice</RootNamespace>
+    <Shared>../src/MyVoice</Shared>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="LibNMeCab" Version="0.10.2" />
+    <Compile Include="$(Shared)/Japanese.cs;$(Shared)/Localization.cs;$(Shared)/MenuOptions.cs;$(Shared)/Pcm.cs;$(Shared)/PronunciationRules.cs;$(Shared)/VoiceCatalog.cs;$(Shared)/VoiceWorker.cs" />
+    <EmbeddedResource Include="$(Shared)/Localization/*.resx" WithCulture="false" LogicalName="%(Filename).resources" />
+  </ItemGroup>
+</Project>

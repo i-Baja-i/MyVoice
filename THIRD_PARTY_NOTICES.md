@@ -35,11 +35,13 @@ Speech software
 Full license texts, notices, model cards and upstream links are in voice/licenses, voice/MODEL_CARD.txt and voice/IpaDic/COPYING.
 
 - eSpeak NG and its language data, GPL v3 or later. See also the Unicode, Apache and BSD notices in voice/licenses.
-- Piper 2023.11.14-2 and piper-phonemize 2023.11.14-4 by Michael Hansen, MIT for their own code. MyVoice builds both from source with GPL eSpeak NG.
+- Piper 2023.11.14-2 and piper-phonemize 2023.11.14-4 by Michael Hansen, MIT for their own code. The Windows build compiles both from source with GPL eSpeak NG.
 - fmt, spdlog, nlohmann/json, uni-algo, UTF8-CPP and libtashkeel have separate notices in voice/licenses.
 - Sherpa-ONNX v2.0.4 by the k2-fsa contributors, Apache 2.0.
 - Microsoft ONNX Runtime 1.14.1 and 1.28.2, MIT. Both sets of third-party notices are included.
 - LibNMeCab 0.10.2 by Tsuyoshi Komuta, LGPL 2.1 or later. MyVoice loads the unmodified, replaceable DLL. MeCab by Taku Kudo and Nippon Telegraph and Telephone Corporation. See LibNMeCab-Notices.txt and LibNMeCab-LGPL.txt.
 - IPADIC via LibNMeCab.IpaDicBin 0.10.0, Nara Institute of Science and Technology. See voice/IpaDic/AUTHORS and COPYING for the ICOT terms.
+
+The Linux source build downloads the official Piper Linux x86-64 and Sherpa-ONNX Linux x64 archives listed in linux/dependencies.csv. It uses the locally installed PipeWire tools. The UI uses [Avalonia](https://github.com/AvaloniaUI/Avalonia/blob/master/licence.md) and the [.NET runtime](https://github.com/dotnet/runtime/blob/main/LICENSE.TXT). Check the runtime and NuGet package notices before distributing a Linux binary.
 
 Windows, its installed voices, Microsoft Visual C++ Redistributable and virtual audio cable software are supplied separately. MyVoice ships no microphone driver. Third-party names identify their respective projects.

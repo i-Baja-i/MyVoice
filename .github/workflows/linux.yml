@@ -1,0 +1,74 @@
+name: Linux build and microphone
+
+on:
+  push:
+    branches: [Dev-Linux]
+    paths: ['linux/**', 'src/**', 'voice/**', 'tools/Build/dependencies.csv', '.github/workflows/linux.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install desktop and audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pipewire pipewire-bin wireplumber xvfb xauth xdotool dbus-x11 libice6 libsm6 libfontconfig1
+      - name: Build MyVoice
+        run: bash linux/run.sh --build
+      - name: Send speech through an isolated PipeWire session
+        run: |
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a dbus-run-session -- bash -eu <<'SESSION'
+          pipewire &
+          wireplumber &
+          for i in {1..50}; do
+            pw-dump >/dev/null 2>&1 && break
+            sleep 0.2
+          done
+          build/linux/MyVoice &
+          app=$!
+          for i in {1..60}; do
+            kill -0 "$app"
+            pw-dump | grep -q '"node.name": "myvoice.mic"' && break
+            sleep 0.5
+          done
+          pw-dump | grep '"node.name": "myvoice.mic"'
+          window=$(timeout 15 xdotool search --sync --onlyvisible --name '^MyVoice$' | head -1)
+          xdotool windowfocus "$window"
+          raw=
+          if pw-cat --help 2>&1 | grep -q -- '--raw'; then raw=--raw; fi
+          pw-cat --record $raw --target=myvoice.mic --channels=1 --format=s16 --rate=22050 - > "$XDG_RUNTIME_DIR/audio" &
+          recorder=$!
+          sleep 2
+          xdotool type --delay 60 'Hello from MyVoice'
+          xdotool key Return
+          for i in {1..45}; do
+            kill -0 "$app" "$recorder"
+            if python3 - "$XDG_RUNTIME_DIR/audio" <<'PY'
+          import array
+          import sys
+          with open(sys.argv[1], "rb") as recording:
+              samples = array.array("h", recording.read())
+          sys.exit(sum(abs(sample) > 500 for sample in samples) < 1000)
+          PY
+            then
+              echo 'Speech detected on MyVoice'
+              kill "$recorder" "$app"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo 'No speech reached the virtual microphone' >&2
+          exit 1
+          SESSION

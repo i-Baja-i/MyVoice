@@ -1,0 +1,154 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MyVoice.MainWindow" Title="MyVoice" Width="736" Height="754"
+        MinWidth="560" MinHeight="510" WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Canvas}" Foreground="{DynamicResource Ink}" FontSize="14">
+  <Window.Styles>
+    <Style Selector="Border.panel">
+      <Setter Property="CornerRadius" Value="16"/>
+      <Setter Property="Padding" Value="18,15"/>
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BoxShadow" Value="0 0 11 0 #184F47E5"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="15,9"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource Accent}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="30,10"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="10,8"/>
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="Opacity" Value="0.76"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*" Margin="20,18,20,12" RowSpacing="14">
+    <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="12">
+      <Border Width="42" Height="42" CornerRadius="10" ClipToBounds="True">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#5429E8" Offset="0"/>
+            <GradientStop Color="#9232E6" Offset="0.51"/>
+            <GradientStop Color="#FA439E" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <Viewbox>
+          <Canvas Width="64" Height="64">
+            <Path Fill="White" Data="M0 8.5 C11.5 7 23.3 12.3 24 23 C24.2 26.4 27 29.5 29.4 32.4 Q31.6 35.3 25.1 36.3 C23.4 37.9 28.5 40 25 41 L19.2 42.5 L25 44.2 C27.8 45.1 24.1 47.1 24.1 49 Q24.7 55.8 16.5 54.5 L10.2 53.5 Q6.5 59 10.2 64 H0 Z"/>
+            <Path Stroke="White" StrokeThickness="6.5" StrokeLineCap="Round" Data="M40 30 L49 23.5 M41 41.5 H54 M40 52.5 L49 59"/>
+          </Canvas>
+        </Viewbox>
+      </Border>
+      <TextBlock Grid.Column="1" Text="MyVoice" VerticalAlignment="Center" FontSize="23" FontWeight="SemiBold"/>
+      <TextBlock Grid.Column="2" x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13"/>
+      <Button Grid.Column="3" x:Name="SettingsButton" Content="{DynamicResource Header.Settings}"/>
+    </Grid>
+
+    <ScrollViewer Grid.Row="1">
+      <StackPanel x:Name="Home" Spacing="14" Margin="1,0,3,6">
+        <Border Classes="panel">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="*,Auto,160" ColumnSpacing="12">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="{DynamicResource Home.Voice}"/>
+                <ComboBox x:Name="Voices" MaxDropDownHeight="350"/>
+              </StackPanel>
+              <Button Grid.Column="1" x:Name="Preview" Content="{DynamicResource Home.Preview}" VerticalAlignment="Bottom"/>
+              <StackPanel Grid.Column="2" Spacing="6">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="label" Text="{DynamicResource Home.Speed}"/>
+                  <TextBlock Grid.Column="1" x:Name="RateLabel"/>
+                </Grid>
+                <Slider x:Name="Rate" Minimum="-6" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True"/>
+              </StackPanel>
+            </Grid>
+            <TextBox x:Name="Draft" Height="130" FontSize="19" TextWrapping="Wrap" AcceptsReturn="True"
+                     MaxLength="1200" Watermark="{DynamicResource Home.DraftHint}" Padding="15,14"/>
+            <TextBlock Classes="hint" Text="{DynamicResource Home.EnterHint}"/>
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="9">
+              <Button x:Name="Repeat" Content="{DynamicResource Home.Repeat}" IsEnabled="False"/>
+              <Button Grid.Column="2" x:Name="Stop" Content="{DynamicResource Home.Stop}"/>
+              <Button Grid.Column="3" Classes="primary" x:Name="Speak" Content="{DynamicResource Home.Speak}"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="panel">
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="22" RowDefinitions="Auto,Auto" RowSpacing="7">
+            <StackPanel Spacing="7">
+              <TextBlock Classes="label" Text="{DynamicResource Mic.Output}"/>
+              <ComboBox x:Name="Outputs"/>
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="hint" Text="{DynamicResource Home.OutputVolume}"/>
+                <TextBlock Grid.Column="1" x:Name="LevelLabel" Classes="hint"/>
+              </Grid>
+              <Slider x:Name="Level" Minimum="0" Maximum="100"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="7">
+              <TextBlock Classes="label" Text="{DynamicResource Mic.Playback}"/>
+              <ComboBox x:Name="Playback"/>
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="hint" Text="{DynamicResource Home.PlaybackVolume}"/>
+                <TextBlock Grid.Column="1" x:Name="MonitorLabel" Classes="hint"/>
+              </Grid>
+              <Slider x:Name="MonitorLevel" Minimum="0" Maximum="100"/>
+            </StackPanel>
+            <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+              <Button x:Name="Refresh" Content="{DynamicResource Mic.Refresh}"/>
+              <TextBlock Grid.Column="1" Classes="hint" x:Name="Route" VerticalAlignment="Center"/>
+            </Grid>
+            <CheckBox Grid.Row="1" Grid.Column="1" x:Name="Monitor" Content="{DynamicResource Home.HearMyself}"/>
+          </Grid>
+        </Border>
+
+        <TextBlock Classes="label" Text="{DynamicResource Home.Presets}" Margin="3,0"/>
+        <UniformGrid x:Name="Presets" Columns="3" Margin="-3,-5"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <ScrollViewer Grid.Row="1" x:Name="Options" IsVisible="False">
+      <Border Classes="panel" Margin="1,0,3,6">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="{DynamicResource Languages.AppLanguage}"/>
+              <ComboBox x:Name="InterfaceLanguage"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6">
+              <TextBlock Classes="label" Text="{DynamicResource Header.Themes}"/>
+              <ComboBox x:Name="Palette"/>
+            </StackPanel>
+          </Grid>
+          <TextBlock Classes="label" Text="{DynamicResource Pronunciation.Rules}"/>
+          <TextBlock Classes="hint" Text="{DynamicResource Pronunciation.Instructions}"/>
+          <TextBox x:Name="Rules" AcceptsReturn="True" Height="84" TextWrapping="Wrap"/>
+          <Grid ColumnDefinitions="*,155">
+            <TextBlock Classes="label" Text="{DynamicResource Home.EditPresets}"/>
+            <TextBlock Grid.Column="1" Classes="label" Text="{DynamicResource Presets.Shortcut}"/>
+          </Grid>
+          <StackPanel x:Name="Editors" Spacing="6"/>
+          <TextBlock Classes="hint" Text="{DynamicResource Presets.Instructions}"/>
+          <Button x:Name="Done" Classes="primary" Content="{DynamicResource Common.Done}" HorizontalAlignment="Right"/>
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+  </Grid>
+</Window>

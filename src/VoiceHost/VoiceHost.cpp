@@ -1,7 +1,15 @@
 #define NOMINMAX
+#ifdef _WIN32
 #include <windows.h>
 #include <fcntl.h>
 #include <io.h>
+#else
+#include <iconv.h>
+#include <dlfcn.h>
+#include <thread>
+#endif
+#include <cstring>
+#include <cstdint>
 #include <cstdio>
 #include <algorithm>
 #include <cmath>
@@ -25,10 +33,24 @@ static void replace(std::string& value, const std::string& from, const std::stri
 
 static std::vector<int32_t> codepoints(const std::string& ipa) {
     if (ipa.empty()) return {};
+#ifdef _WIN32
     std::wstring chars(ipa.size(), 0);
     int n = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, ipa.data(),
                                 static_cast<int>(ipa.size()), chars.data(), static_cast<int>(chars.size()));
     return std::vector<int32_t>(chars.begin(), chars.begin() + n);
+#else
+    auto converter = iconv_open("UTF-32LE", "UTF-8");
+    if (converter == (iconv_t)-1) return {};
+    std::vector<int32_t> chars(ipa.size());
+    char* input = const_cast<char*>(ipa.data());
+    char* output = reinterpret_cast<char*>(chars.data());
+    size_t remaining = ipa.size(), space = chars.size() * sizeof(int32_t);
+    auto result = iconv(converter, &input, &remaining, &output, &space);
+    iconv_close(converter);
+    if (result == static_cast<size_t>(-1)) return {};
+    chars.resize(chars.size() - space / sizeof(int32_t));
+    return chars;
+#endif
 }
 
 static std::vector<int32_t> pronounce(const char* text, int speaker) {
@@ -109,12 +131,22 @@ static std::vector<int16_t> synthesize(const SherpaOnnxOfflineTts* tts, const ch
 }
 
 int main() {
+#ifdef _WIN32
+    const int processors = static_cast<int>(GetActiveProcessorCount(ALL_PROCESSOR_GROUPS));
     _setmode(_fileno(stdout), _O_BINARY);
     auto dll = LoadLibraryW(L"..\\espeak-ng.dll");
     if (!dll) return 2;
     auto init = reinterpret_cast<Init>(GetProcAddress(dll, "espeak_Initialize"));
     selectVoice = reinterpret_cast<Select>(GetProcAddress(dll, "espeak_SetVoiceByName"));
     phonemes = reinterpret_cast<Phonemes>(GetProcAddress(dll,"espeak_TextToPhonemesWithTerminator"));
+#else
+    const int processors = static_cast<int>(std::thread::hardware_concurrency());
+    auto dll = dlopen("../libespeak-ng.so.1", RTLD_NOW | RTLD_LOCAL);
+    if (!dll) return 2;
+    auto init = reinterpret_cast<Init>(dlsym(dll, "espeak_Initialize"));
+    selectVoice = reinterpret_cast<Select>(dlsym(dll, "espeak_SetVoiceByName"));
+    phonemes = reinterpret_cast<Phonemes>(dlsym(dll, "espeak_TextToPhonemesWithTerminator"));
+#endif
     if (!init || !selectVoice || !phonemes || init(2,0,"..",0x8000) < 0) return 3;
 
     SherpaOnnxOfflineTtsConfig cfg{};
@@ -122,7 +154,7 @@ int main() {
     cfg.model.kokoro.tokens = "tokens.txt";
     cfg.model.kokoro.voices = "voices.bin";
     cfg.model.kokoro.length_scale = 1;
-    cfg.model.num_threads = std::clamp(static_cast<int>(GetActiveProcessorCount(ALL_PROCESSOR_GROUPS))/3,1,4);
+    cfg.model.num_threads = std::clamp(processors/3,1,4);
     cfg.model.provider = "cpu";
     cfg.max_num_sentences = 1;
     cfg.silence_scale = 0.85f;
@@ -133,7 +165,12 @@ int main() {
         input[strcspn(input,"\r\n")] = 0;
         int speaker, speed;
         bool japanese = strncmp(input, "ja-", 3) == 0;
-        if (sscanf_s(input + (japanese ? 3 : 0), "%d %d ", &speaker, &speed) != 2) break;
+        const auto header = input + (japanese ? 3 : 0);
+#ifdef _WIN32
+        if (sscanf_s(header, "%d %d ", &speaker, &speed) != 2) break;
+#else
+        if (std::sscanf(header, "%d %d ", &speaker, &speed) != 2) break;
+#endif
         auto first = strchr(input,' ');
         auto second = first ? strchr(first+1,' ') : nullptr;
         if (!second) break;

@@ -1,10 +1,20 @@
 # MyVoice
 
-MyVoice is a free text-to-speech app for Windows. Type a message to hear it on your speakers or send it to a voice call through a virtual audio cable. Speech runs on your PC.
+MyVoice is a free text-to-speech app for Windows and Linux. Type a message to hear it locally or send it to a voice call. Speech runs on your PC.
 
-## Build from source
+## Linux x64 · preview
 
-MyVoice is available as source code for Windows x64. A Windows download is planned for a later release.
+MyVoice creates a **MyVoice** microphone through PipeWire while the app is open. Choose it as the input in your chat app. The Linux version has its own [setup and troubleshooting guide](linux/README.md).
+
+From the repository folder, after installing the prerequisites, run
+
+```bash
+bash linux/run.sh
+```
+
+## Windows x64
+
+The following instructions cover the Windows desktop version.
 
 1. Install the [Visual Studio build tools](BUILDING.md#requirements). Clone the repository or extract **Code → Download ZIP**.
 2. Open [MyVoice.sln](MyVoice.sln), select **Debug | x64** and press **F5**.
@@ -14,7 +24,7 @@ The first build downloads about 880 MB for the speech engines and all 22 voice o
 
 For a Release build, run `msbuild MyVoice.sln /p:Configuration=Release /p:Platform=x64` in a Visual Studio Developer Command Prompt.
 
-## Speak in a call
+### Speak in a call on Windows
 
 Open **Mic setup**. Choose your headphones under **Playback** and the cable under **Output**. Then select the cable’s recording device in your chat app.
 
@@ -31,7 +41,7 @@ MyVoice remembers your selections. If your headphones disconnect, chat can keep 
 
 ## Voices and languages
 
-In **Settings**, choose **App language** for menus and **Voice language** to filter voices. MyVoice reads the text you type in the selected voice. It doesn't translate messages.
+Choose **Settings → App language** to change the menus. Windows also has a **Voice language** filter. MyVoice reads the text you type in the selected voice. It doesn't translate messages.
 
 | Speech | Female | Male | Pronunciation |
 | --- | --- | --- | --- |
@@ -41,20 +51,20 @@ In **Settings**, choose **App language** for menus and **Voice language** to fil
 
 Five voices can speak English with a Japanese or Russian accent. Alpha and Natasha have separate native and accented English entries, with distinct preview recordings.
 
-To add a Piper voice, download its `.onnx` and matching `.onnx.json` files from a trusted source. Keep both files in the same folder. Open **Settings** and find **Add a Piper voice**. Click **Choose model…** and select the `.onnx` file. Removing a voice pack from MyVoice leaves the files on disk.
+To add a Piper voice, download its `.onnx` and matching `.onnx.json` files from a trusted source. Keep both files in the same folder. On Linux, follow [Add a Piper voice](linux/README.md#add-a-piper-voice). On Windows, open **Settings** and find **Add a Piper voice**. Click **Choose model…** and select the `.onnx` file. Removing a voice pack from MyVoice leaves the files on disk.
 
 ## Shortcuts and privacy
 
-**Edit presets** lets you change six quick phrases and assign optional shortcuts. Enable background shortcuts to use them while MyVoice is minimized. **Esc** stops speech on both devices.
+**Edit presets** lets you change six quick phrases and assign optional shortcuts. On Windows, enable background shortcuts to use them while MyVoice is minimized. **Esc** stops speech on both devices.
 
-Drafts, queued messages, Repeat, and up to eight short audio clips stay in memory until you close the app. MyVoice saves your preferences, custom presets, and pronunciation rules in `%LOCALAPPDATA%\MyVoice\settings.xml`. This file stays on your PC. A new profile starts with Bella, dark mode, normal speed, and blank shortcuts.
+Drafts, queued messages and Repeat stay in memory. MyVoice saves preferences, custom presets and pronunciation rules locally in `%LOCALAPPDATA%\MyVoice\settings.xml` on Windows or `~/.config/MyVoice/settings.json` on Linux by default. A new profile starts with Bella, dark mode, normal speed, and blank shortcuts.
 
-See [Start here](Start%20here.txt) for the controls, themes, and pronunciation examples.
+On Windows, see [Start here](Start%20here.txt) for the controls, themes, and pronunciation examples.
 
 ## Development
 
-The [WPF app](src/MyVoice) and [C++ speech helper](src/VoiceHost) are separate projects in the same solution. See [Translating the interface](src/MyVoice/Localization/README.md) to edit the menus and voice introductions.
+The [Avalonia app](linux) shares its voice catalog, text processing, translations and speech helper with Windows. The [WPF app](src/MyVoice) and [C++ speech helper](src/VoiceHost) are separate projects in the same solution. See [Translating the interface](src/MyVoice/Localization/README.md) to edit the menus and voice introductions.
 
 ## License
 
-MyVoice and VoiceHost are free software. You may redistribute and modify them under the [GNU General Public License](LICENSE) as published by the Free Software Foundation, version 3 or any later version, without warranty. The [third-party notices](THIRD_PARTY_NOTICES.md) cover the separately licensed libraries, dictionaries and voices. Read them offline under **Settings → About & licenses**.
+MyVoice and VoiceHost are free software. You may redistribute and modify them under the [GNU General Public License](LICENSE) as published by the Free Software Foundation, version 3 or any later version, without warranty. The [third-party notices](THIRD_PARTY_NOTICES.md) cover the separately licensed libraries, dictionaries and voices. Find them in the app folder or on Windows under **Settings → About & licenses**.

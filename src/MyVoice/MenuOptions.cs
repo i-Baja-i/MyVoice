@@ -31,6 +31,7 @@ namespace MyVoice
         public override string ToString() { return DisplayName; }
     }
 
+#if !LINUX
     internal sealed class AudioDevice : MenuOption
     {
         public const string WindowsDefault = "local-playback";
@@ -45,7 +46,7 @@ namespace MyVoice
         public bool IsDefault { get { return Id == WindowsDefault; } }
         public bool IsCable { get { return !IsDefault && (Cable.IsCable(Adapter) || Cable.IsCable(Name)); } }
     }
-
+#endif
     internal sealed class Voice : MenuOption
     {
         public const string DefaultId = "kokoro-2";

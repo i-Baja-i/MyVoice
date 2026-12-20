@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+#if !LINUX
 using System.Speech.Synthesis;
+#endif
 
 namespace MyVoice
 {
@@ -10,7 +12,9 @@ namespace MyVoice
         public static List<Voice> Load(VoiceWorker worker)
         {
             var voices = Bundled(worker);
+#if !LINUX
             AddWindowsVoices(voices);
+#endif
             return voices;
         }
 
@@ -63,6 +67,7 @@ namespace MyVoice
             return voices;
         }
 
+#if !LINUX
         static void AddWindowsVoices(List<Voice> voices)
         {
             try
@@ -83,5 +88,6 @@ namespace MyVoice
             }
             catch (Exception) { } // Bundled voices still work if Windows speech is unavailable.
         }
+#endif
     }
 }

@@ -12,6 +12,13 @@ namespace MyVoice
     // We only need one voice engine at a time. Each ships its own version of ONNX Runtime.
     internal sealed class VoiceWorker : IDisposable
     {
+#if LINUX
+        const string Piper = "piper", Host = "VoiceHost", Espeak = "libespeak-ng.so.1";
+        const string Sherpa = "libsherpa-onnx-c-api.so", Onnx = "libonnxruntime.so";
+#else
+        const string Piper = "piper.exe", Host = "VoiceHost.exe", Espeak = "espeak-ng.dll";
+        const string Sherpa = "sherpa-onnx-c-api.dll", Onnx = "onnxruntime.dll";
+#endif
         const int MaxAudioBytes = 16000000;
         const int TimeoutMs = 60000;
         const string KokoroPrefix = "kokoro-";
@@ -51,7 +58,7 @@ namespace MyVoice
         public bool HasPiper(string id)
         {
             var model = Path.Combine(folder, PiperModel(id));
-            return File.Exists(Path.Combine(folder, "piper.exe")) && File.Exists(model) &&
+            return File.Exists(Path.Combine(folder, Piper)) && File.Exists(model) &&
                 File.Exists(model + (id == "local-ru-natasha" ? ".ru.json" : ".json"));
         }
 
@@ -59,8 +66,8 @@ namespace MyVoice
         {
             get
             {
-                return Environment.Is64BitOperatingSystem && File.Exists(Path.Combine(folder, "espeak-ng.dll")) &&
-                    new[] { "VoiceHost.exe", "model.onnx", "voices.bin", "tokens.txt", "sherpa-onnx-c-api.dll", "onnxruntime.dll" }
+                return Environment.Is64BitOperatingSystem && File.Exists(Path.Combine(folder, Espeak)) &&
+                    new[] { Host, "model.onnx", "voices.bin", "tokens.txt", Sherpa, Onnx }
                     .All(f => File.Exists(Path.Combine(folder, "kokoro", f)));
             }
         }
@@ -113,7 +120,7 @@ namespace MyVoice
 
             Close();
             string directory = kokoro ? Path.Combine(folder, "kokoro") : folder;
-            var info = new ProcessStartInfo(Path.Combine(directory, kokoro ? "VoiceHost.exe" : "piper.exe"))
+            var info = new ProcessStartInfo(Path.Combine(directory, kokoro ? Host : Piper))
             {
                 WorkingDirectory = directory,
                 UseShellExecute = false,
@@ -133,10 +140,20 @@ namespace MyVoice
                     File.WriteAllText(tempConfig, voice.CustomConfig, new UTF8Encoding(false));
                     config = tempConfig;
                 }
+#if LINUX
+                foreach (var arg in new[] { "-m", path, "-c", config, "-s", voice.SpeakerIndex.ToString(CultureInfo.InvariantCulture),
+                    "-f", "-", "--quiet", "--sentence_silence", "0.09", "--length_scale", scale })
+                    info.ArgumentList.Add(arg);
+#else
                 info.Arguments = "-m \"" + path + "\" -c \"" + config + "\" -s " + voice.SpeakerIndex +
                     " -f - --quiet --sentence_silence 0.09 --length_scale " + scale;
+#endif
             }
 
+#if LINUX
+            // Each engine has its own ONNX runtime.
+            info.Environment["LD_LIBRARY_PATH"] = directory;
+#endif
             child = Process.Start(info);
             child.BeginErrorReadLine();
             audio = new BufferedStream(child.StandardOutput.BaseStream, 16384);
@@ -186,6 +203,14 @@ namespace MyVoice
             return Pcm.Resample(ReadPiperBytes(length), rate);
         }
 
+#if LINUX
+        byte[] ReadPiperBytes(int count)
+        {
+            var bytes = new byte[count];
+            audio.ReadExactly(bytes);
+            return bytes;
+        }
+#else
         int ReadByte()
         {
             int b = audio.ReadByte();
@@ -212,6 +237,7 @@ namespace MyVoice
             }
             return bytes;
         }
+#endif
 
         void Interrupt()
         {

@@ -1,0 +1,3 @@
+Group,File,SHA256,Url
+Runtime,piper_linux_x86_64.tar.gz,A50CB45F355B7AF1F6D758C1B360717877BA0A398CC8CBE6D2A7A3A26E225992,https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
+Runtime,sherpa-onnx-v2.0.4-linux-x64-shared-lib.tar.bz2,AA6C181DC00285BB56AD0C9D7DCCE77E536D44E265F96CB87DA29CC8761AB242,https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-linux-x64-shared-lib.tar.bz2?download=1
