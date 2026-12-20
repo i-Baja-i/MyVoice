@@ -10,7 +10,6 @@
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <PlatformTarget>x64</PlatformTarget>
     <RepoRoot>$(MSBuildProjectDirectory)\..\..\</RepoRoot>
-    <MyVoicePowerShell Condition="'$(MyVoicePowerShell)' == ''">pwsh.exe</MyVoicePowerShell>
     <BaseIntermediateOutputPath>$(RepoRoot)build\obj\MyVoice\</BaseIntermediateOutputPath>
     <OutputPath>$(RepoRoot)</OutputPath>
     <ApplicationIcon>$(RepoRoot)build\MyVoice.ico</ApplicationIcon>
@@ -97,10 +96,10 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="CheckTranslations" BeforeTargets="PrepareResources" Condition="'$(DesignTimeBuild)' != 'true'">
-    <Exec Command="&quot;$(MyVoicePowerShell)&quot; -NoProfile -NonInteractive -File Localization\Test-Strings.ps1" />
+    <Exec EnvironmentVariables="PSModulePath=" Command="$(MyVoiceShell) -File Localization\Test-Strings.ps1" />
   </Target>
   <Target Name="RenderIcon" BeforeTargets="CoreCompile" Condition="'$(DesignTimeBuild)' != 'true'"
           Inputs="Main.xaml;$(RepoRoot)scripts\New-Icon.ps1" Outputs="$(ApplicationIcon)">
-    <Exec WorkingDirectory="$(RepoRoot)" Command="&quot;$(MyVoicePowerShell)&quot; -NoProfile -NonInteractive -STA -File scripts\New-Icon.ps1" />
+    <Exec EnvironmentVariables="PSModulePath=" WorkingDirectory="$(RepoRoot)" Command="$(MyVoiceShell) -STA -File scripts\New-Icon.ps1" />
   </Target>
 </Project>

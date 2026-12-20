@@ -1,10 +1,10 @@
-#Requires -Version 7.0
+#Requires -Version 5.1
 param([switch]$Samples, [switch]$Stage, [switch]$Check)
 
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
-if (!$IsWindows -or ![Environment]::Is64BitProcess) {
-    throw 'Run this script in 64-bit PowerShell 7 on Windows x64.'
+if ($env:OS -ne 'Windows_NT' -or ![Environment]::Is64BitProcess) {
+    throw 'Run this script in 64-bit Windows PowerShell 5.1 or PowerShell 7 on Windows x64.'
 }
 foreach ($tool in 'curl.exe','tar.exe') {
     if (!(Get-Command $tool -CommandType Application -ErrorAction SilentlyContinue)) {
@@ -18,11 +18,14 @@ if (!(Test-Path "$references\PresentationFramework.dll") -or !(Test-Path "$refer
     throw 'Install the .NET Framework 4.8 targeting pack in Visual Studio Installer.'
 }
 
+$shell = if ($PSVersionTable.PSEdition -eq 'Desktop') { 'powershell.exe' } else { 'pwsh.exe' }
+$shellPath = Join-Path $PSHOME $shell
 $arguments = @('-nologo', '-verbosity:minimal', '-p:Configuration=Release', '-p:Platform=x64',
-               "-p:MyVoicePowerShell=$PSHOME\pwsh.exe")
+               "-p:MyVoicePowerShell=$shellPath")
 if ($Check) {
     & $tools.MSBuild MyVoice.sln @arguments -t:ValidateSolutionConfiguration
     if ($LASTEXITCODE) { throw 'Check the Release x64 solution configuration.' }
+    Write-Host "PowerShell: $shellPath"
     Write-Host "MSBuild: $($tools.MSBuild)"
     Write-Host "MSVC: $($tools.VC)"
     Write-Host "CMake: $($tools.CMake)"

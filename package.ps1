@@ -59,7 +59,8 @@ foreach ($name in $voices) {
 }
 
 $project = @('.gitignore','.gitattributes','.github/workflows/windows.yml','README.md',
-    'BUILDING.md','MyVoice.sln','build.ps1','package.ps1','scripts/dependencies.csv','scripts/espeak-files.txt')
+    'BUILDING.md','MyVoice.sln','build.ps1','package.ps1','src/Directory.Build.props',
+    'scripts/dependencies.csv','scripts/espeak-files.txt')
 foreach ($folder in 'src/MyVoice','src/MyVoice/Localization','src/VoiceHost','scripts') {
     $project += Get-ChildItem -LiteralPath $folder -File |
         Where-Object Extension -in '.csproj','.vcxproj','.cs','.cpp','.h','.xaml','.resx','.md','.ps1' |
@@ -80,7 +81,7 @@ $projectFiles = $files -notmatch '^upstream/'
 if ($projectFiles -match '(^|/)tests?/|Tests?\.(cs|cpp|ps1|exe)$') {
     throw 'Local tests found in the source archive'
 }
-foreach ($file in 'MyVoice.sln','src/MyVoice/MyVoice.csproj','src/MyVoice/App.cs',
+foreach ($file in 'MyVoice.sln','src/Directory.Build.props','src/MyVoice/MyVoice.csproj','src/MyVoice/App.cs',
     'src/VoiceHost/VoiceHost.vcxproj','src/VoiceHost/VoiceHost.cpp','upstream/piper/src/cpp/main.cpp',
     'upstream/espeak/COPYING','upstream/phonemize/src/phonemize.cpp',
     'upstream/mecab/src/LibNMeCab/LibNMeCab.csproj','upstream/sherpa-source.zip') {

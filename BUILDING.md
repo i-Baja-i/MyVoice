@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use Windows x64 with [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/install-powershell-on-windows), `curl.exe`, `tar.exe` and the [Visual C++ x64 runtime](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Make sure `pwsh.exe` is on your PATH before starting Visual Studio.
+Use Windows x64 with `curl.exe`, `tar.exe` and the [Visual C++ x64 runtime](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Visual Studio uses the built-in Windows PowerShell 5.1. If it is unavailable, the projects look for PowerShell 7 (`pwsh.exe`) on PATH.
 
 In [Visual Studio Installer](https://learn.microsoft.com/cpp/build/vscpp-step-0-installation), select Visual Studio 2022 or later and include these components.
 
@@ -21,19 +21,22 @@ Clone the repo or extract the source ZIP to a short local path such as `C:\MyVoi
 2. Choose **Build → Build Solution**. The solution builds VoiceHost before MyVoice.
 3. Run `MyVoice.exe` from the repository folder. For debugging, select **Debug | x64** and start **MyVoice** with **F5**.
 
-### PowerShell 7
+### Command line
 
-Open PowerShell in the repository folder and run the following command to build the same solution in Release mode.
+From the repository folder, run this command to build the same solution in Release mode with Windows PowerShell 5.1.
 
 ```powershell
-.\build.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\build.ps1
 ```
+
+If you use [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/install-powershell-on-windows), run `.\build.ps1` in that shell. The script passes the same PowerShell executable to both projects. The build uses `RemoteSigned` for its child processes only. It leaves your Windows execution policy unchanged.
 
 Both methods write `MyVoice.exe` to the repository folder and `VoiceHost.exe` to `voice/kokoro`. Keep `LibNMeCab.dll` and the `voice` folder beside the app. Close MyVoice before rebuilding.
 
 ## Troubleshooting
 
-- **Missing tools** — Run `.\build.ps1 -Check` to check the compiler, CMake, Windows SDK and .NET Framework without downloading or compiling anything.
+- **Missing tools** — Append `-Check` to the build command to check the compiler, CMake, Windows SDK and .NET Framework without downloading or compiling anything.
+- **Error 9009 for pwsh.exe** — Reload the solution and check that `src/Directory.Build.props` is present. If you set `MyVoicePowerShell` yourself, make sure it points to an existing 64-bit PowerShell executable.
 - **Interrupted download** — Rerun `.\build.ps1`. Completed downloads stay in `build`. If a checksum fails, check the named file and its upstream source before retrying.
 - **Missing voices** — Rerun `.\build.ps1` to restore missing files. To refresh all installed voice files from the verified downloads, run `.\scripts\Restore-Voices.ps1`.
 

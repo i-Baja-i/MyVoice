@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- Visual Studio can build without a separate PowerShell installation. -->
+    <MyVoicePowerShell Condition="'$(MyVoicePowerShell)' == '' and Exists('$(SystemRoot)\System32\WindowsPowerShell\v1.0\powershell.exe')">$(SystemRoot)\System32\WindowsPowerShell\v1.0\powershell.exe</MyVoicePowerShell>
+    <MyVoicePowerShell Condition="'$(MyVoicePowerShell)' == ''">pwsh.exe</MyVoicePowerShell>
+    <MyVoiceShell>&quot;$(MyVoicePowerShell)&quot; -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned</MyVoiceShell>
+  </PropertyGroup>
+</Project>

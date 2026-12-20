@@ -9,9 +9,11 @@ MyVoice is available as source code for Windows x64. A Windows download is plann
 Install the [build tools](BUILDING.md#requirements), then clone this repo or extract **Code → Download ZIP**. Choose either way to build the app.
 
 - **Visual Studio** — Open [MyVoice.sln](MyVoice.sln), select **Release | x64**, then choose **Build → Build Solution**.
-- **PowerShell 7** — Open the repository folder and run `.\build.ps1`.
+- **Command line** — From the repository folder, run `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\build.ps1`. If you already use PowerShell 7, run `.\build.ps1` there.
 
-The first build downloads about 880 MB for the speech tools and all 22 voice options. Open **MyVoice.exe** in the repository folder and click **Preview**. You can listen offline through headphones or speakers. Use a virtual cable to send speech to a call.
+Visual Studio uses the Windows PowerShell that comes with Windows. PowerShell 7 is optional. The first build downloads about 880 MB for the speech tools and all 22 voice options.
+
+Open **MyVoice.exe** in the repository folder and click **Preview**. You can listen offline through headphones or speakers. Use a virtual cable to send speech to a call.
 
 ## Speak in a call
 
