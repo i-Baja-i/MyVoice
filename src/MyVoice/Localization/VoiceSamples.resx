@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+
+  <!-- {0} is the spoken name in the voice’s language. -->
+  <data name="ar" xml:space="preserve">
+    <value>مرحبًا، هذا صوت {0}.</value>
+  </data>
+  <data name="de" xml:space="preserve">
+    <value>Hallo, so klingt die Stimme von {0}.</value>
+  </data>
+  <data name="en" xml:space="preserve">
+    <value>Hello, this is the {0} voice.</value>
+  </data>
+  <data name="es" xml:space="preserve">
+    <value>¡Hola! Esta es la voz de {0}.</value>
+  </data>
+  <data name="fallback" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="fr" xml:space="preserve">
+    <value>Bonjour, voici la voix de {0}.</value>
+  </data>
+  <data name="it" xml:space="preserve">
+    <value>Ciao, questa è la voce di {0}.</value>
+  </data>
+  <data name="ja" xml:space="preserve">
+    <value>こんにちは。{0}の声です。</value>
+  </data>
+  <data name="nl" xml:space="preserve">
+    <value>Hallo, dit is de stem van {0}.</value>
+  </data>
+  <data name="pl" xml:space="preserve">
+    <value>Cześć, mówi {0}.</value>
+  </data>
+  <data name="pt" xml:space="preserve">
+    <value>Olá, esta é a voz de {0}.</value>
+  </data>
+  <data name="ru" xml:space="preserve">
+    <value>Привет, это голос {0}.</value>
+  </data>
+  <data name="uk" xml:space="preserve">
+    <value>Привіт! Це {0}.</value>
+  </data>
+  <data name="zh" xml:space="preserve">
+    <value>你好，这是{0}的声音。</value>
+  </data>
+</root>

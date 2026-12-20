@@ -1,0 +1,58 @@
+Kokoro-82M v1.0 by hexgrad, Apache 2.0
+https://huggingface.co/hexgrad/Kokoro-82M
+https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
+The full-precision ONNX export is from k2-fsa.
+https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2
+The v1.0 voice table and tokens come from the companion archive
+https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2
+Sherpa-ONNX v2.0.4 for Windows x64, Apache 2.0
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4
+https://github.com/microsoft/onnxruntime/tree/v1.28.2
+The speech helper uses the eSpeak NG engine built alongside Piper.
+
+Piper Windows amd64, rebuilt from 2023.11.14-2 source with the pinned
+dependencies in scripts/dependencies.csv. See BUILDING.md in MyVoice-Source.zip.
+https://github.com/rhasspy/piper/releases/tag/2023.11.14-2
+https://github.com/rhasspy/piper/tree/2023.11.14-2
+https://github.com/rhasspy/piper-phonemize/tree/fccd4f335aa68ac0b72600822f34d84363daa2bf
+https://github.com/rhasspy/espeak-ng/tree/0f65aa301e0d6bae5e172cc74197d32a6182200f
+https://github.com/espeak-ng/espeak-ng
+https://github.com/microsoft/onnxruntime/tree/v1.14.1
+
+Voice model and configuration
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/high
+Model SHA256 5D4F08BA6A2A48C44592EED3CE56BF85E9DE3DD4E20DF90541AE68A8310C029A
+LJ Speech dataset by Keith Ito and Linda Johnson
+https://keithito.com/LJ-Speech-Dataset/
+
+Additional Piper voice models, with English phoneme configurations adapted for MyVoice
+https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/natasha/medium
+Natasha uses the SOVA TTS Natasha dataset (CC BY 4.0).
+http://dataset.sova.ai/SOVA-TTS/natasha
+https://creativecommons.org/licenses/by/4.0/
+The hifi_tts_92 base uses reader 92 (Cori Samuel) from Hi-Fi TTS (CC BY 4.0).
+https://www.openslr.org/109/
+https://creativecommons.org/licenses/by/4.0/
+See natasha-MODEL_CARD.txt. Model weights are unmodified.
+
+Native-language voices
+Kokoro v1.0 supplies Japanese Alpha and Kumo, Spanish Dora and Alex.
+Russian Natasha reuses the model above with a separate Russian configuration.
+Russian Denis, Piper medium. Dataset credited as CC0 in denis-MODEL_CARD.txt.
+https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium
+The Russian configurations omit multi-character phoneme keys for compatibility
+with the bundled Piper runtime. The voice model weights are unmodified.
+
+Japanese pronunciation
+LibNMeCab 0.10.2 by Tsuyoshi Komuta, LGPL 2.1 or later, distributed unchanged.
+See LibNMeCab-LGPL.txt. Source and package:
+https://github.com/komutan/NMeCab
+https://www.nuget.org/packages/LibNMeCab/0.10.2
+IPA dictionary from LibNMeCab.IpaDicBin 0.10.0
+https://www.nuget.org/packages/LibNMeCab.IpaDicBin/0.10.0
+See voice/IpaDic/AUTHORS and voice/IpaDic/COPYING for credits and terms.
+Kokoro Japanese phonetic notation reference: https://pypi.org/project/misaki/0.7.15/
+
+Microsoft Visual C++ x64 runtime prerequisite, installed separately
+https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist
+

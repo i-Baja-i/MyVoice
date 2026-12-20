@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+
+  <!-- About and licenses -->
+  <data name="About.Credits" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="About.Folder" xml:space="preserve">
+    <value>License files</value>
+  </data>
+  <data name="About.Summary" xml:space="preserve">
+    <value>MyVoice is free software under GPL version 3 or later. The voices and libraries have their own terms.</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>About &amp; licenses</value>
+  </data>
+
+  <!-- Shared actions -->
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common.Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Common.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+
+  <!-- Window header -->
+  <data name="Header.AlwaysOnTop" xml:space="preserve">
+    <value>Always on top</value>
+  </data>
+  <data name="Header.Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Header.Maximize" xml:space="preserve">
+    <value>Maximize</value>
+  </data>
+  <data name="Header.Minimize" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="Header.Pin" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="Header.PinHint" xml:space="preserve">
+    <value>Keep MyVoice above other windows</value>
+  </data>
+  <data name="Header.Pronunciation" xml:space="preserve">
+    <value>Pronunciation</value>
+  </data>
+  <data name="Header.Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Header.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Header.Themes" xml:space="preserve">
+    <value>Themes</value>
+  </data>
+  <data name="Header.Unpin" xml:space="preserve">
+    <value>Unpin</value>
+  </data>
+
+  <!-- Typing and playback -->
+  <data name="Home.Current" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Home.DraftHint" xml:space="preserve">
+    <value>Type what you want to say…</value>
+  </data>
+  <data name="Home.DraftLabel" xml:space="preserve">
+    <value>Type what you want to say</value>
+  </data>
+  <data name="Home.EditPresets" xml:space="preserve">
+    <value>Edit presets</value>
+  </data>
+  <data name="Home.Enqueue" xml:space="preserve">
+    <value>Add to queue</value>
+  </data>
+  <data name="Home.EnterHint" xml:space="preserve">
+    <value>Enter to speak   ·   Shift + Enter for a new line</value>
+  </data>
+  <data name="Home.HearMyself" xml:space="preserve">
+    <value>Hear myself</value>
+  </data>
+  <data name="Home.HearMyselfHint" xml:space="preserve">
+    <value>Also hear messages on the playback device</value>
+  </data>
+  <data name="Home.MicSetup" xml:space="preserve">
+    <value>Mic setup</value>
+  </data>
+  <data name="Home.NormalSpeed" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Home.OutputVolume" xml:space="preserve">
+    <value>Output volume</value>
+  </data>
+  <data name="Home.PlaybackVolume" xml:space="preserve">
+    <value>Playback volume</value>
+  </data>
+  <data name="Home.Presets" xml:space="preserve">
+    <value>Phrase presets</value>
+  </data>
+  <data name="Home.Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Home.PreviewHint" xml:space="preserve">
+    <value>Play a voice sample</value>
+  </data>
+  <data name="Home.Queued" xml:space="preserve">
+    <value>queued</value>
+  </data>
+  <data name="Home.QueueFull" xml:space="preserve">
+    <value>Queue full. Wait for a phrase to finish or press Esc.</value>
+  </data>
+  <data name="Home.Repeat" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="Home.RepeatHint" xml:space="preserve">
+    <value>Repeat the last phrase (Ctrl + R)</value>
+  </data>
+  <data name="Home.Speak" xml:space="preserve">
+    <value>Speak</value>
+  </data>
+  <data name="Home.SpeakHint" xml:space="preserve">
+    <value>Speak the message (Enter)</value>
+  </data>
+  <data name="Home.Speed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="Home.Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Home.StopHint" xml:space="preserve">
+    <value>Stop speaking and clear the queue (Esc)</value>
+  </data>
+  <data name="Home.Voice" xml:space="preserve">
+    <value>Voice</value>
+  </data>
+
+  <!-- Voice and queue status -->
+  <data name="Status.CheckMic" xml:space="preserve">
+    <value>Check mic</value>
+  </data>
+  <data name="Status.LocalOnly" xml:space="preserve">
+    <value>Local only</value>
+  </data>
+  <data name="Status.Muted" xml:space="preserve">
+    <value>Muted</value>
+  </data>
+  <data name="Status.NoVoice" xml:space="preserve">
+    <value>No voice</value>
+  </data>
+  <data name="Status.Preparing" xml:space="preserve">
+    <value>Preparing</value>
+  </data>
+  <data name="Status.PlaybackOnly" xml:space="preserve">
+    <value>Playback only</value>
+  </data>
+  <data name="Status.Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Status.SetupNeeded" xml:space="preserve">
+    <value>Setup needed</value>
+  </data>
+  <data name="Status.Speaking" xml:space="preserve">
+    <value>Speaking</value>
+  </data>
+
+  <!-- Interface and voice languages -->
+  <data name="Languages.All" xml:space="preserve">
+    <value>All languages</value>
+  </data>
+  <data name="Languages.AppLanguage" xml:space="preserve">
+    <value>App language</value>
+  </data>
+  <data name="Languages.English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Languages.Female" xml:space="preserve">
+    <value>F</value>
+  </data>
+  <data name="Languages.FilterHint" xml:space="preserve">
+    <value>Voice language filters the Voice menu. Type in that language. MyVoice reads your words without translating them.</value>
+  </data>
+  <data name="Languages.Japanese" xml:space="preserve">
+    <value>Japanese</value>
+  </data>
+  <data name="Languages.JapaneseAccent" xml:space="preserve">
+    <value>JP accent</value>
+  </data>
+  <data name="Languages.Male" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="Languages.OpenHint" xml:space="preserve">
+    <value>Choose languages or add a voice pack</value>
+  </data>
+  <data name="Languages.Russian" xml:space="preserve">
+    <value>Russian</value>
+  </data>
+  <data name="Languages.RussianAccent" xml:space="preserve">
+    <value>RU accent</value>
+  </data>
+  <data name="Languages.Spanish" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
+  <data name="Languages.VoiceLanguage" xml:space="preserve">
+    <value>Voice language</value>
+  </data>
+
+  <!-- Piper voice packs -->
+  <data name="Packs.Added" xml:space="preserve">
+    <value>Selected {0}. Click Done, then Preview to listen.</value>
+  </data>
+  <data name="Packs.Browse" xml:space="preserve">
+    <value>Browse voices ↗</value>
+  </data>
+  <data name="Packs.BrowseHint" xml:space="preserve">
+    <value>Open the Piper voice catalog in your browser</value>
+  </data>
+  <data name="Packs.Checking" xml:space="preserve">
+    <value>Checking the voice offline…</value>
+  </data>
+  <data name="Packs.ChooseModel" xml:space="preserve">
+    <value>Choose model…</value>
+  </data>
+  <data name="Packs.Duplicate" xml:space="preserve">
+    <value>Already linked. Remove it first if you replaced the files.</value>
+  </data>
+  <data name="Packs.Empty" xml:space="preserve">
+    <value>No packs added yet. MyVoice links to the files you choose, so keep them in place.</value>
+  </data>
+  <data name="Packs.FileDialog" xml:space="preserve">
+    <value>Choose a Piper voice model</value>
+  </data>
+  <data name="Packs.Installed" xml:space="preserve">
+    <value>Your packs</value>
+  </data>
+  <data name="Packs.Instructions" xml:space="preserve">
+    <value>Save the .onnx model and its matching .onnx.json file together. Choose the .onnx file below. Use a trusted Piper voice with eSpeak pronunciation.</value>
+  </data>
+  <data name="Packs.InvalidModel" xml:space="preserve">
+    <value>Couldn’t open this voice. Check the Piper model and its matching .onnx.json file.</value>
+  </data>
+  <data name="Packs.MissingConfig" xml:space="preserve">
+    <value>Keep {0} next to the model and try again.</value>
+  </data>
+  <data name="Packs.Removed" xml:space="preserve">
+    <value>Removed from MyVoice. The original files are still on your PC.</value>
+  </data>
+  <data name="Packs.Speakers" xml:space="preserve">
+    <value>{0} speakers</value>
+  </data>
+  <data name="Packs.Title" xml:space="preserve">
+    <value>Add a Piper voice</value>
+  </data>
+  <data name="Packs.Unavailable" xml:space="preserve">
+    <value>Files unavailable</value>
+  </data>
+  <data name="Packs.Unsupported" xml:space="preserve">
+    <value>This pack needs a different reader. Choose a Piper eSpeak voice.</value>
+  </data>
+
+  <!-- Microphone setup and local playback -->
+  <data name="Mic.CableOutput" xml:space="preserve">
+    <value>Cable output · Check recording device</value>
+  </data>
+  <data name="Mic.ChatHint" xml:space="preserve">
+    <value>Choose this microphone in your chat app.</value>
+  </data>
+  <data name="Mic.ChatInput" xml:space="preserve">
+    <value>Microphone in your chat app</value>
+  </data>
+  <data name="Mic.CheckCable" xml:space="preserve">
+    <value>Check the cable’s recording device</value>
+  </data>
+  <data name="Mic.DefaultWarning" xml:space="preserve">
+    <value>Choose headphones or speakers under Playback in Mic setup.</value>
+  </data>
+  <data name="Mic.Instructions" xml:space="preserve">
+    <value>Output sends your speech. Playback is for Preview and Hear myself.</value>
+  </data>
+  <data name="Mic.LocalOption" xml:space="preserve">
+    <value>Windows default</value>
+  </data>
+  <data name="Mic.LocalPlayback" xml:space="preserve">
+    <value>Local playback</value>
+  </data>
+  <data name="Mic.LocalTitle" xml:space="preserve">
+    <value>Listening on this PC</value>
+  </data>
+  <data name="Mic.MissingHint" xml:space="preserve">
+    <value>Reconnect your device and refresh, or choose a different output above.</value>
+  </data>
+  <data name="Mic.MissingInputHint" xml:space="preserve">
+    <value>Choose the matching recording line in your chat app. If it’s missing, enable the recording device in Windows and refresh.</value>
+  </data>
+  <data name="Mic.MissingTitle" xml:space="preserve">
+    <value>Saved output unavailable</value>
+  </data>
+  <data name="Mic.MonitorDisabledHint" xml:space="preserve">
+    <value>Choose two different devices in Mic setup to hear a second copy.</value>
+  </data>
+  <data name="Mic.MonitorEnabledHint" xml:space="preserve">
+    <value>Also play messages here</value>
+  </data>
+  <data name="Mic.NoCableHint" xml:space="preserve">
+    <value>Windows default playback is selected. For chat, choose a virtual cable or mixer above and select its recording device in your chat app.</value>
+  </data>
+  <data name="Mic.NoOutput" xml:space="preserve">
+    <value>Output unavailable · Open Mic setup</value>
+  </data>
+  <data name="Mic.OpenRecording" xml:space="preserve">
+    <value>Open Windows Recording</value>
+  </data>
+  <data name="Mic.Output" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Mic.Playback" xml:space="preserve">
+    <value>Playback</value>
+  </data>
+  <data name="Mic.PlaybackHint" xml:space="preserve">
+    <value>Headphones and speakers play sound locally. If this is a virtual mixer, select its recording output as the microphone in your chat app.</value>
+  </data>
+  <data name="Mic.PlaybackMissing" xml:space="preserve">
+    <value>Playback device unavailable. Reconnect it and refresh, or choose another device.</value>
+  </data>
+  <data name="Mic.PlaybackTest" xml:space="preserve">
+    <value>Click Done, type a message and press Enter to test the output.</value>
+  </data>
+  <data name="Mic.Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Mic.SelectCableHint" xml:space="preserve">
+    <value>For chat, choose {0} under Output and its matching microphone in your chat app.</value>
+  </data>
+  <data name="Mic.SelectDriverHint" xml:space="preserve">
+    <value>Choose MyVoice microphone above to send your speech directly to chat.</value>
+  </data>
+  <data name="Mic.TestInstructions" xml:space="preserve">
+    <value>Open Windows Recording, click Done and send a message. Watch the meter next to your microphone.</value>
+  </data>
+  <data name="Mic.TestTitle" xml:space="preserve">
+    <value>Check the signal</value>
+  </data>
+  <data name="Mic.WindowsOutput" xml:space="preserve">
+    <value>Windows default output</value>
+  </data>
+
+  <!-- Phrases and keyboard shortcuts -->
+  <data name="Presets.AppOnly" xml:space="preserve">
+    <value>{0} is unavailable. Shortcuts work in MyVoice only.</value>
+  </data>
+  <data name="Presets.Assign" xml:space="preserve">
+    <value>Set shortcut</value>
+  </data>
+  <data name="Presets.Background" xml:space="preserve">
+    <value>Use shortcuts while other apps are in focus</value>
+  </data>
+  <data name="Presets.Capture" xml:space="preserve">
+    <value>Press keys…</value>
+  </data>
+  <data name="Presets.CaptureHint" xml:space="preserve">
+    <value>Esc cancels. Backspace clears this shortcut.</value>
+  </data>
+  <data name="Presets.Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Presets.ClearHint" xml:space="preserve">
+    <value>Clear shortcut for phrase {0}</value>
+  </data>
+  <data name="Presets.Conflict" xml:space="preserve">
+    <value>{0} is unavailable in Windows. Choose another shortcut or turn off background use.</value>
+  </data>
+  <data name="Presets.Duplicate" xml:space="preserve">
+    <value>Phrase {0} already uses this shortcut. Press a different combination.</value>
+  </data>
+  <data name="Presets.EmptyPhrase" xml:space="preserve">
+    <value>Enter a phrase in each box.</value>
+  </data>
+  <data name="Presets.Instructions" xml:space="preserve">
+    <value>Click Set shortcut, then press a combination like Ctrl + 1, a function key or a numpad key. Unassigned presets still work by clicking.</value>
+  </data>
+  <data name="Presets.ModifierRequired" xml:space="preserve">
+    <value>Use Ctrl or Alt with this key, or press a function or numpad key.</value>
+  </data>
+  <data name="Presets.Phrase" xml:space="preserve">
+    <value>Phrase</value>
+  </data>
+  <data name="Presets.ReservedKey" xml:space="preserve">
+    <value>That key is reserved for typing or app controls. Choose another.</value>
+  </data>
+  <data name="Presets.Save" xml:space="preserve">
+    <value>Save presets</value>
+  </data>
+  <data name="Presets.Shortcut" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <data name="Presets.ShortcutHint" xml:space="preserve">
+    <value>Shortcut for phrase {0}, {1}</value>
+  </data>
+  <data name="Presets.WindowsKey" xml:space="preserve">
+    <value>Choose a shortcut without the Windows key.</value>
+  </data>
+
+  <!-- Default quick phrases follow the voice language. User edits are kept separately. -->
+  <data name="Quick.Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Quick.No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Quick.Wait" xml:space="preserve">
+    <value>One moment</value>
+  </data>
+  <data name="Quick.Thanks" xml:space="preserve">
+    <value>Thank you</value>
+  </data>
+  <data name="Quick.Typing" xml:space="preserve">
+    <value>I'm typing</value>
+  </data>
+  <data name="Quick.Repeat" xml:space="preserve">
+    <value>Say that again?</value>
+  </data>
+
+  <!-- Pronunciation editor -->
+  <data name="Pronunciation.Example" xml:space="preserve">
+    <value>weirbo = weir beau     ·     “beau” sounds like “bow” in bow tie.</value>
+  </data>
+  <data name="Pronunciation.Instructions" xml:space="preserve">
+    <value>Write one rule per line. Put the word on the left and how it should sound on the right. Rules match whole words, regardless of capitalization.</value>
+  </data>
+  <data name="Pronunciation.InvalidRule" xml:space="preserve">
+    <value>Use one spelling = pronunciation per line.</value>
+  </data>
+  <data name="Pronunciation.Rules" xml:space="preserve">
+    <value>Pronunciation rules</value>
+  </data>
+  <data name="Pronunciation.Save" xml:space="preserve">
+    <value>Save rules</value>
+  </data>
+
+  <!-- Colors and background images -->
+  <data name="Themes.Background" xml:space="preserve">
+    <value>Main page background</value>
+  </data>
+  <data name="Themes.Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Themes.ChooseImage" xml:space="preserve">
+    <value>Choose image…</value>
+  </data>
+  <data name="Themes.Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Themes.FileDialog" xml:space="preserve">
+    <value>Choose a main page background</value>
+  </data>
+  <data name="Themes.Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Themes.Instructions" xml:space="preserve">
+    <value>Choose a color for the whole app.</value>
+  </data>
+  <data name="Themes.InvalidImage" xml:space="preserve">
+    <value>Couldn’t open that image. Choose a different PNG, JPG or BMP file.</value>
+  </data>
+  <data name="Themes.Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Themes.LocationHint" xml:space="preserve">
+    <value>The image stays on this PC. Keep the file in its original location.</value>
+  </data>
+  <data name="Themes.NoImage" xml:space="preserve">
+    <value>No image selected</value>
+  </data>
+  <data name="Themes.Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Themes.Purple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Themes.Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Themes.Strength" xml:space="preserve">
+    <value>Image strength</value>
+  </data>
+
+  <!-- Application errors -->
+  <data name="Errors.Playback" xml:space="preserve">
+    <value>Playback failed. Check the output in Mic setup and refresh. The queue was cleared.</value>
+  </data>
+  <data name="Errors.Save" xml:space="preserve">
+    <value>Could not save preferences.</value>
+  </data>
+  <data name="Errors.Speech" xml:space="preserve">
+    <value>Windows speech is unavailable. Check installed voices and refresh.</value>
+  </data>
+</root>

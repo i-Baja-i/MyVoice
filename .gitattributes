@@ -1,0 +1,5 @@
+* text=auto eol=lf
+/voice/*.json -text
+/voice/licenses/*.txt -text
+/voice/MODEL_CARD.txt -text
+/LICENSE -text

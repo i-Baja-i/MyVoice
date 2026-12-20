@@ -1,0 +1,31 @@
+name: Build Windows release files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build MyVoice and generate voice previews
+        shell: pwsh
+        run: .\build.ps1 -Samples
+      - name: Package Windows and source
+        shell: pwsh
+        run: .\package.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MyVoice-release
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            MyVoice-Windows.zip
+            MyVoice-Source.zip
+            SHA256SUMS.txt
