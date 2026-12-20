@@ -60,6 +60,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App.cs" />
+    <Compile Include="AssemblyInfo.cs" />
     <Compile Include="AudioSettings.cs" />
     <Compile Include="Cable.cs" />
     <Compile Include="ClipCache.cs" />

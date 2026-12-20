@@ -111,6 +111,7 @@ namespace MyVoice
             });
             Click("CancelRules", () => Page("Home"));
             Click("SaveRules", SaveRules);
+            Label("ProductVersion").Text = "MyVoice " + ProductInfo.Version;
             Click("About", () =>
             {
                 Page("Licenses");

@@ -2,9 +2,13 @@
 
 MyVoice is a free text-to-speech app for Windows. Type a message to hear it on your speakers or send it to a voice call through a virtual audio cable. Speech runs on your PC.
 
-## Build from source
+## Download for Windows x64
 
-MyVoice is available as source code for Windows x64. A Windows download is planned for a later release.
+[Download MyVoice-Windows.zip](https://github.com/i-Baja-i/MyVoice/releases/latest/download/MyVoice-Windows.zip) from the [latest release](https://github.com/i-Baja-i/MyVoice/releases/latest). Extract the entire ZIP to an empty folder and open `MyVoice.exe`. Keep the files together. All 22 voice options are included and speech works offline.
+
+MyVoice needs .NET Framework 4.8 and the [Microsoft Visual C++ x64 runtime](https://aka.ms/vc14/vc_redist.x64.exe). For calls, set up a virtual audio cable as described [below](#speak-in-a-call). You can use speakers or headphones without a cable.
+
+## Build from source
 
 1. Install the [Visual Studio build tools](BUILDING.md#requirements). Clone the repository or extract **Code → Download ZIP**.
 2. Open [MyVoice.sln](MyVoice.sln), select **Debug | x64** and press **F5**.
