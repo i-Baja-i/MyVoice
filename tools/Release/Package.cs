@@ -25,8 +25,12 @@ namespace MyVoice.Build
 
             string binaryZip = Output + "/MyVoice-Windows.zip";
             string sourceZip = Output + "/MyVoice-Source.zip";
+            string cable = Dependencies.Get(Dependencies.CableArchive);
             using (var zip = NewZip(binaryZip))
+            {
                 foreach (string file in windows) Add(zip, App, file);
+                zip.CreateEntryFromFile(cable, "extras/" + Dependencies.CableArchive, CompressionLevel.NoCompression);
+            }
             WriteSourceArchive(sourceZip, common);
 
             File.WriteAllLines(Output + "/SHA256SUMS.txt", new[] { binaryZip, sourceZip }.Select(path =>

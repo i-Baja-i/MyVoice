@@ -265,6 +265,50 @@
     <value>This pack needs a different reader. Choose a Piper eSpeak voice.</value>
   </data>
 
+  <!-- Optional VB-CABLE setup -->
+  <data name="Cable.Confirm" xml:space="preserve">
+    <value>Open VB-Audio’s installer? It will request administrator permission. After installation, restart Windows and check your default sound devices. MyVoice won’t restart your PC.</value>
+  </data>
+  <data name="Cable.Damaged" xml:space="preserve">
+    <value>The VB-CABLE package failed verification. Download a fresh copy from VB-Audio.</value>
+  </data>
+  <data name="Cable.Disabled" xml:space="preserve">
+    <value>VB-CABLE is installed. Check that CABLE Input and CABLE Output are enabled in Windows Sound, then refresh.</value>
+  </data>
+  <data name="Cable.Download" xml:space="preserve">
+    <value>For calls, use your own cable or get VB-CABLE from VB-Audio. Donations are welcome.</value>
+  </data>
+  <data name="Cable.Existing" xml:space="preserve">
+    <value>VB-CABLE is available. Other apps using this cable may also be heard in your call.</value>
+  </data>
+  <data name="Cable.Failed" xml:space="preserve">
+    <value>Couldn’t open VB-CABLE setup.</value>
+  </data>
+  <data name="Cable.Install" xml:space="preserve">
+    <value>Set up VB-CABLE</value>
+  </data>
+  <data name="Cable.Optional" xml:space="preserve">
+    <value>Already have a cable or mixer? Choose it under Output. Otherwise, you can install VB-CABLE by VB-Audio. Donations are welcome.</value>
+  </data>
+  <data name="Cable.Refresh" xml:space="preserve">
+    <value>Couldn’t check for VB-CABLE. Refresh the device list.</value>
+  </data>
+  <data name="Cable.Restart" xml:space="preserve">
+    <value>If you installed VB-CABLE, restart Windows. Then open Mic setup and choose CABLE Input. In your chat app, choose CABLE Output as the microphone.</value>
+  </data>
+  <data name="Cable.Running" xml:space="preserve">
+    <value>VB-Audio setup is open.</value>
+  </data>
+  <data name="Cable.Title" xml:space="preserve">
+    <value>Virtual microphone · Optional</value>
+  </data>
+  <data name="Cable.Use" xml:space="preserve">
+    <value>Use VB-CABLE</value>
+  </data>
+  <data name="Cable.Website" xml:space="preserve">
+    <value>VB-Audio website</value>
+  </data>
+
   <!-- Microphone setup and local playback -->
   <data name="Mic.CableOutput" xml:space="preserve">
     <value>Cable output · Check recording device</value>
@@ -330,7 +374,7 @@
     <value>Playback device unavailable. Reconnect it and refresh, or choose another device.</value>
   </data>
   <data name="Mic.PlaybackTest" xml:space="preserve">
-    <value>Click Done, type a message and press Enter to test the output.</value>
+    <value>Play a voice sample on the selected output.</value>
   </data>
   <data name="Mic.Refresh" xml:space="preserve">
     <value>Refresh</value>
@@ -339,7 +383,10 @@
     <value>For chat, choose {0} under Output and its matching microphone in your chat app.</value>
   </data>
   <data name="Mic.TestInstructions" xml:space="preserve">
-    <value>Open Windows Recording, click Done and send a message. Watch the meter next to your microphone.</value>
+    <value>Watch the microphone meter in Windows Recording. People in your call can hear the sample.</value>
+  </data>
+  <data name="Mic.TestOutput" xml:space="preserve">
+    <value>Test output</value>
   </data>
   <data name="Mic.TestTitle" xml:space="preserve">
     <value>Check the signal</value>

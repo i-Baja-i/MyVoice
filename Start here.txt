@@ -1,106 +1,78 @@
 MyVoice for Windows x64
 =======================
 
-If you downloaded the source, follow BUILDING.md first. For a Windows release,
-extract the entire ZIP. Open MyVoice.exe and keep its files together.
-MyVoice needs .NET Framework 4.8 and the Microsoft Visual C++ x64 runtime.
-If the runtime is missing, install it from Microsoft and reopen MyVoice.
-https://aka.ms/vc14/vc_redist.x64.exe
+1. Extract the entire ZIP and open MyVoice.exe.
+2. Open Mic setup and choose your headphones or speakers under Playback.
+3. For local speech, choose the same device under Output and click Done.
+   For calls, follow the steps below.
 
-Open Mic setup and choose two devices.
-  Output sends spoken messages to your cable, mixer, headphones or speakers.
-  Playback sends previews to your headphones or speakers. Turn on Hear myself
-  on the main screen to hear your spoken messages there too.
+How VB-CABLE works
+------------------
+MyVoice sends your speech into CABLE Input. Your chat app hears it through
+CABLE Output, which you select as your microphone.
 
-Use Output volume for the level sent to chat. Playback volume controls
-Hear myself and Preview. Each slider remembers its own level. Set one to 0%
-to mute just that device.
+Enable VB-CABLE for calls
+-------------------------
+1. Scroll down in Mic setup and click Set up VB-CABLE. MyVoice checks for
+   the driver first. If you see Use VB-CABLE, click it and skip to step 3.
+2. Confirm setup and approve the Windows administrator prompt. Click
+   Install Driver, restart Windows, then reopen MyVoice and Mic setup.
+3. Set Output to CABLE Input. In Discord or your game, choose CABLE Output
+   as your microphone. Keep Playback set to your headphones or speakers.
+4. Click Test output and watch the mic meter in your chat app. Anyone in
+   the call can hear the sample. Click Done, type a message and press Enter.
 
-MyVoice checks for devices each time you open Mic setup. If a saved device
-is missing, reconnect it and click Refresh or choose another output.
+Already using another cable or mixer? Skip installation. For Virtual Audio
+Cable, select the same line in MyVoice and your chat app, such as Line 1.
 
-The title bar has Themes, Pronunciation, Settings and Pin. In a narrow window,
-hover over the icons to see what they do. Drag the title to move MyVoice.
+Thanks to VB-Audio for making VB-CABLE. It's donationware. You can support
+their work at https://www.vb-cable.com/
 
-MyVoice starts in Dark and remembers your choice. Click Themes to try Red,
-Green, Blue, Pink or Purple on a dark background, or switch to Light.
-Choose image adds a JPG, PNG or BMP to the main page. Adjust Image
-strength and click Done. Keep the file where you selected it. Remove clears
-the background without deleting the file. Settings save when you close MyVoice.
+Everyday controls
+-----------------
+Enter speaks. Shift + Enter adds a line. Esc stops speech and clears the
+queue. Ctrl + R repeats the last message.
 
-Type a message and press Enter. Use Shift + Enter for a new line.
-You can type the next message while the first plays.
-Esc stops speech and clears the queue. Ctrl + R repeats the last phrase.
-Click any phrase preset to speak it without replacing your draft. Open Edit
-presets to change the six messages or assign shortcuts. All shortcuts start
-blank. Click Set shortcut and press a combination like Ctrl + 1 or a key like
-F8 or Num 2. Clear removes a binding. Click Save presets to apply your changes.
+Output volume controls what you send. Playback volume controls Preview
+and Hear myself. Turn on Hear myself to listen while you speak in a call.
 
-For use in a game or chat, enable "Use shortcuts while other apps are in focus"
-in Edit presets. Those keys will be reserved while the main screen is open,
-even when minimized. Choose combinations you don't use elsewhere. The editor
-and settings screens pause the shortcuts. Pin keeps MyVoice above other windows.
+Edit presets lets you save six phrases and assign shortcuts. To use them
+in a game, enable "Use shortcuts while other apps are in focus".
 
-Pick a voice and click Preview to hear it introduce itself in its own
-language. Preview uses your Playback device and leaves your draft and last
-message alone. New profiles start with Bella.
+Pronunciation lets you change how words sound. Add one rule per line.
+For example, try "ty = thank you" or "weirbo = weir beau" without quotes.
 
-Languages and voices
+Open Themes to change the colors and background. Pin keeps MyVoice on top.
+
+Voices and languages
 --------------------
-Click Settings (the gear in the title bar). App language changes the menus.
-Voice language filters the voice list. Click Done, then pick a voice and try Preview.
-The default phrases follow the speaking language. Custom phrases stay as written.
+Pick a voice and click Preview to hear it on your Playback device.
+In Settings, App language changes the menus and Voice language filters
+the voices. MyVoice reads your text as written, without translating it.
 
-Type in the selected language. MyVoice reads your words without translating.
-Japanese has Alpha and Kumo, Russian has Natasha and Denis, and Spanish has
-Dora and Alex. The JP accent and RU accent choices still read English.
-For unusual Japanese names, try spelling them in kana.
+To add a Piper voice, keep its .onnx and .onnx.json files together.
+In Settings, open Add a Piper voice, click Choose model and select the
+.onnx file. Keep both files in place.
 
-To add a voice, open Settings and click Browse voices. Choose a trusted Piper
-voice with eSpeak pronunciation. Download both the .onnx and .onnx.json files
-to the same folder. Click Choose model and select the .onnx file. MyVoice
-checks the voice offline and remembers its location. Keep both files in place.
-Remove unlinks a pack without deleting the originals.
-
-All 22 bundled voice options run offline on your CPU. Windows releases use
-prerecorded previews at normal speed. Your first message can take longer
-while the model loads.
-For slower PCs, try LJ or a Windows voice such as Zira if available. Speed
-and voice changes apply to the next message.
-
-Choose Pronunciation to add spellings, one per line. For example,
-weirbo = weir beau
-This gives "bow" the same vowel as in "bow tie". Matching ignores capitals.
-Try another spelling if you prefer a different sound.
-
-Chat microphone
+Troubleshooting
 ---------------
-With Virtual Audio Cable installed, open Mic setup, select Line 1 (Virtual Audio
-Cable) under Output and pick your headphones under Playback. Click Done.
-Select that same line as your chat microphone. If you use Line 2, choose
-Line 2 on both sides. Use a dedicated line so other apps do not mix audio
-into your messages.
+Missing device? Check that both cable devices are enabled in Windows
+Sound, then click Refresh in Mic setup. After installing a cable, check
+that your usual speakers and microphone are still the Windows defaults.
 
-MyVoice remembers both devices. Uncheck Hear myself to send messages only
-to Output. Preview still uses Playback. If both devices are the same, speech
-plays once. Stop or Esc stops both devices.
+Missing setup button? Keep the extras folder beside MyVoice.exe.
+If your build only shows a website link, get VB-CABLE directly from
+https://vb-audio.com/Cable/index.htm
 
-For VB-CABLE, select CABLE Input in MyVoice and CABLE Output in chat.
-If you just connected a device, click Refresh. To test the cable, type a
-sentence and use Speak or Enter while watching the recording meter in Windows.
-Check the microphone is unmuted in Windows and in chat.
+MyVoice requires .NET Framework 4.8 and the Microsoft Visual C++ x64
+runtime. Get the runtime at https://aka.ms/vc14/vc_redist.x64.exe
 
-The app does not install drivers or change Windows sound defaults.
+Privacy and licenses
+--------------------
+Closing MyVoice clears your draft, queue, last message and cached clips.
+Preferences, presets and pronunciation rules stay on your PC in
+%LOCALAPPDATA%\MyVoice\settings.xml.
 
-Privacy
--------
-MyVoice doesn't save your conversations or recordings. While it's open, it keeps
-your draft, up to 20 waiting messages, the last message for Repeat, and up to
-eight short clips with their text in memory. Closing the app clears this data.
-
-MyVoice saves settings, pronunciation rules and your six presets in one file
-at %LOCALAPPDATA%\MyVoice\settings.xml. A preset stays there until you change it.
-
-Open Settings, then About & licenses for credits and the GPL. See LICENSE,
-THIRD_PARTY_NOTICES.md and voice\licenses for the full terms and credits.
-For a Windows release, find MyVoice-Source.zip on the same release page.
+Open Settings > About & licenses or see LICENSE and THIRD_PARTY_NOTICES.md.
+For source code, download the matching Source ZIP from the release page.
+Build instructions are in BUILDING.md.

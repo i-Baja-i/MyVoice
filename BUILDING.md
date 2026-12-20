@@ -49,9 +49,11 @@ msbuild Release.proj
 
 This builds Release x64, generates 22 spoken previews and creates these files in `build\release`.
 
-- `MyVoice-Windows.zip` contains the portable app, runtime libraries, models, previews and notices.
+- `MyVoice-Windows.zip` contains the portable app, runtime libraries, models, previews, notices and the optional VB-CABLE ZIP.
 - `MyVoice-Source.zip` contains the matching projects, build tools and third-party sources.
 - `SHA256SUMS.txt` contains the checksums for both archives.
+
+Only the release packager fetches the standard VB-CABLE ZIP. It verifies the SHA-256 in `tools/Build/dependencies.csv` and copies the archive unchanged into `extras/`. The build never runs the installer. Without that ZIP, Mic setup links to VB-Audio. Check [VB-Audio’s distribution terms](https://vb-audio.com/Services/licensing.htm) before updating the package. Keep the attribution and donation link, and exclude the A+B and C+D editions.
 
 Extract the Windows ZIP into an empty folder and check previews, playback, each language, virtual cable routing and **Settings → About & licenses**. Publish all three files together. Keep the matching source accessible while offering the Windows download.
 

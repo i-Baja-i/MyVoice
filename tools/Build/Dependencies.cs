@@ -13,6 +13,7 @@ namespace MyVoice.Build
         static readonly Dictionary<string, string[]> packages = File.ReadLines(Manifest)
             .Skip(1).Select(line => line.Split(new[] { ',' }, 4)).ToDictionary(row => row[1]);
 
+        public static string CableArchive => packages.Values.Single(row => row[0] == "Cable")[1];
         public static IEnumerable<string> Models => packages.Keys.Where(name => name.EndsWith(".onnx", StringComparison.Ordinal));
 
         public static string Hash(string path)
