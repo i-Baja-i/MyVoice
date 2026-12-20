@@ -30,8 +30,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <RepoRoot>$(MSBuildProjectDirectory)\..\..\</RepoRoot>
-    <OutDir>$(RepoRoot)voice\kokoro\</OutDir>
+    <OutDir>$(AppDir)voice\kokoro\</OutDir>
     <IntDir>$(RepoRoot)build\obj\VoiceHost\$(Configuration)\</IntDir>
     <Sherpa>$(RepoRoot)build\sherpa\</Sherpa>
     <LinkIncremental Condition="'$(Configuration)' == 'Debug'">true</LinkIncremental>
@@ -52,7 +51,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation Condition="'$(Configuration)' == 'Debug'">true</GenerateDebugInformation>
-      <AdditionalDependencies>$(Sherpa)sherpa-onnx-v2.0.4-win-x64-shared-MT-Release-lib\lib\sherpa-onnx-c-api.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(Sherpa)sherpa-onnx-c-api.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -61,7 +60,9 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
 
-  <Target Name="RestoreVoiceFiles" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
-    <Exec EnvironmentVariables="PSModulePath=" WorkingDirectory="$(RepoRoot)" Command="$(MyVoiceShell) -File scripts\Restore-Voices.ps1 -IfNeeded" />
+  <Target Name="RestoreVoiceFiles" BeforeTargets="PrepareForBuild"
+          DependsOnTargets="BuildMyVoiceTools" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec WorkingDirectory="$(RepoRoot)" IgnoreStandardErrorWarningFormat="true"
+          Command="&quot;$(BuildTool)&quot; restore &quot;$(AppDir).&quot; &quot;$(VSInstallDir)Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe&quot;" />
   </Target>
 </Project>

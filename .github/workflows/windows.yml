@@ -14,18 +14,18 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Build MyVoice and generate voice previews
-        shell: pwsh
-        run: .\build.ps1 -Samples
-      - name: Package Windows and source
-        shell: pwsh
-        run: .\package.ps1
+      - uses: microsoft/setup-msbuild@v3
+        with:
+          msbuild-architecture: x64
+      - name: Build and package MyVoice
+        shell: cmd
+        run: msbuild Release.proj /m
       - uses: actions/upload-artifact@v7
         with:
           name: MyVoice-release
           if-no-files-found: error
           compression-level: 0
           path: |
-            MyVoice-Windows.zip
-            MyVoice-Source.zip
-            SHA256SUMS.txt
+            build/release/MyVoice-Windows.zip
+            build/release/MyVoice-Source.zip
+            build/release/SHA256SUMS.txt

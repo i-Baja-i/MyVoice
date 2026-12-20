@@ -1,8 +1,12 @@
 <Project>
   <PropertyGroup>
-    <!-- Visual Studio can build without a separate PowerShell installation. -->
-    <MyVoicePowerShell Condition="'$(MyVoicePowerShell)' == '' and Exists('$(SystemRoot)\System32\WindowsPowerShell\v1.0\powershell.exe')">$(SystemRoot)\System32\WindowsPowerShell\v1.0\powershell.exe</MyVoicePowerShell>
-    <MyVoicePowerShell Condition="'$(MyVoicePowerShell)' == ''">pwsh.exe</MyVoicePowerShell>
-    <MyVoiceShell>&quot;$(MyVoicePowerShell)&quot; -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned</MyVoiceShell>
+    <RepoRoot>$(MSBuildThisFileDirectory)..\</RepoRoot>
+    <BuildTool>$(RepoRoot)build\tools\$(Configuration)\MyVoice.Build.exe</BuildTool>
+    <AppDir>$(RepoRoot)build\bin\$(Configuration)\</AppDir>
+    <GeneratedDir>$(RepoRoot)build\obj\Resources\$(Configuration)\</GeneratedDir>
   </PropertyGroup>
+  <Target Name="BuildMyVoiceTools" Condition="'$(DesignTimeBuild)' != 'true'">
+    <MSBuild Projects="$(RepoRoot)tools\Build\Build.csproj" Targets="Build"
+             Properties="Configuration=$(Configuration);Platform=x64" />
+  </Target>
 </Project>

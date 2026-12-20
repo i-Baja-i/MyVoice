@@ -6,7 +6,7 @@ MyVoice and VoiceHost are free software under the GNU General Public License, ve
 Source code
 -----------
 
-For Windows releases, look for MyVoice-Source.zip alongside MyVoice-Windows.zip. It includes the application, speech helper, build scripts and upstream source. See BUILDING.md for versions and instructions. The precise downloads and SHA-256 checksums are recorded in scripts/dependencies.csv.
+For Windows releases, look for MyVoice-Source.zip alongside MyVoice-Windows.zip. It includes the application, speech helper, build tools and upstream source. See BUILDING.md for versions and instructions. The precise downloads and SHA-256 checksums are recorded in tools/Build/dependencies.csv.
 
 Voice credits
 -------------

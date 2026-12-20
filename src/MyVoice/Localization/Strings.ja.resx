@@ -338,9 +338,6 @@
   <data name="Mic.SelectCableHint" xml:space="preserve">
     <value>チャットに送るには「出力」で {0} を選び、チャットアプリで対応するマイクを選んでください。</value>
   </data>
-  <data name="Mic.SelectDriverHint" xml:space="preserve">
-    <value>上で MyVoice マイクを選ぶと通話に送信できます。</value>
-  </data>
   <data name="Mic.TestInstructions" xml:space="preserve">
     <value>Windows の録音設定を開き、「完了」を押してメッセージを送信します。マイクの横のメーターを確認してください。</value>
   </data>

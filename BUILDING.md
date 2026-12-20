@@ -2,57 +2,36 @@
 
 ## Requirements
 
-Use Windows x64 with `curl.exe`, `tar.exe` and the [Visual C++ x64 runtime](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Visual Studio uses the built-in Windows PowerShell 5.1. If it is unavailable, the projects look for PowerShell 7 (`pwsh.exe`) on PATH.
+Install Visual Studio 2022 or later on Windows x64. In [Visual Studio Installer](https://learn.microsoft.com/cpp/build/vscpp-step-0-installation), select these workloads.
 
-In [Visual Studio Installer](https://learn.microsoft.com/cpp/build/vscpp-step-0-installation), select Visual Studio 2022 or later and include these components.
+- **.NET desktop development** with the .NET Framework 4.8 targeting pack.
+- **Desktop development with C++** with MSVC x64/x86 tools, C++ CMake tools for Windows and a Windows SDK.
 
-- **.NET desktop development** with the **.NET Framework 4.8 targeting pack** for the WPF app.
-- **Desktop development with C++** with the MSVC x64/x86 tools, C++ CMake tools for Windows and a Windows SDK for the speech helper.
-
-For a command-line setup, Visual Studio Build Tools with MSBuild and the same compilers, targeting pack, CMake and SDK are enough.
+The build uses Windows `curl.exe` and `tar.exe`. Install the [Visual C++ x64 runtime](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) if the speech engine needs it. For command-line builds, Visual Studio Build Tools with the same components and MSBuild are enough.
 
 ## Build the app
 
-Clone the repo or extract the source ZIP to a short local path such as `C:\MyVoice`. The first build downloads about 880 MB, verifies the [dependency checksums](scripts/dependencies.csv) and sets up the voices. Later builds reuse the local files.
+Clone this repository or extract the GitHub ZIP to a short local path such as `C:\MyVoice`. Open `MyVoice.sln`, choose **Debug | x64** and press **F5**. If Visual Studio asks you to trust a project, review its source first.
 
-### Visual Studio
+For a command-line build, open a Visual Studio Developer Command Prompt in the repository folder and run
 
-1. Open [MyVoice.sln](MyVoice.sln) and select **Release | x64**.
-2. Choose **Build → Build Solution**. The solution builds VoiceHost before MyVoice.
-3. Run `MyVoice.exe` from the repository folder. For debugging, select **Debug | x64** and start **MyVoice** with **F5**.
-
-### Command line
-
-From the repository folder, run this command to build the same solution in Release mode with Windows PowerShell 5.1.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\build.ps1
+```bat
+msbuild MyVoice.sln /p:Configuration=Release /p:Platform=x64
 ```
 
-If you use [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/install-powershell-on-windows), run `.\build.ps1` in that shell. The script passes the same PowerShell executable to both projects. The build uses `RemoteSigned` for its child processes only. It leaves your Windows execution policy unchanged.
+Run `MyVoice.exe` from `build\bin\Debug` or `build\bin\Release`. Keep the files in that folder together. Close the app before rebuilding.
 
-Both methods write `MyVoice.exe` to the repository folder and `VoiceHost.exe` to `voice/kokoro`. Keep `LibNMeCab.dll` and the `voice` folder beside the app. Close MyVoice before rebuilding.
+MSBuild compiles [the C# build tool](tools/Build) locally. It validates translations, renders the icon and restores the speech engines. The first build downloads about 880 MB and compiles Piper. Downloads are verified against the [SHA-256 manifest](tools/Build/dependencies.csv) and cached in `build\downloads`. Both configurations reuse the same downloads. Local builds generate previews on demand.
 
 ## Troubleshooting
 
-- **Missing tools** — Append `-Check` to the build command to check the compiler, CMake, Windows SDK and .NET Framework without downloading or compiling anything.
-- **Error 9009 for pwsh.exe** — Reload the solution and check that `src/Directory.Build.props` is present. If you set `MyVoicePowerShell` yourself, make sure it points to an existing 64-bit PowerShell executable.
-- **Interrupted download** — Rerun `.\build.ps1`. Completed downloads stay in `build`. If a checksum fails, check the named file and its upstream source before retrying.
-- **Missing voices** — Rerun `.\build.ps1` to restore missing files. To refresh all installed voice files from the verified downloads, run `.\scripts\Restore-Voices.ps1`.
-
-Local builds generate previews on demand. The release package includes prerecorded previews.
+- **Interrupted download** — Build again. Completed files stay in the cache. For a checksum mismatch, verify the source and remove only the affected cache file before retrying.
+- **Missing voices** — Choose **Build → Rebuild Solution**. If the cache needs refreshing, close MyVoice, remove `build\runtime.version` and rebuild.
+- **Old build commands** — If the error mentions a PowerShell script, open the solution from a fresh checkout or extract the latest source ZIP into a new folder. This version builds entirely through MSBuild and the compiled helper.
 
 ## Rebuild dependencies
 
-MyVoice-Source.zip includes the application and the upstream source trees under upstream. GitHub's automatic repository archive omits those trees. From a Git checkout, run the following command to obtain them.
-
-    .\scripts\Restore-Sources.ps1
-
-To rebuild the native speech toolchain with the source trees in place, run the command below. It downloads the checksum-pinned Microsoft ONNX Runtime 1.14.1 SDK on first use.
-
-    .\scripts\Build-Piper.ps1
-
-The output goes to build/piper-native/piper. The script builds eSpeak NG, piper-phonemize, fmt, spdlog and Piper from local sources. It sets dependency paths directly to avoid following moving branches during compilation. Restore-Voices runs this build if the executable is missing. Run Build-Piper explicitly after changing native sources, then Restore-Voices to copy the results. The packager takes a fresh copy of the pinned upstream sources. To ship an engine change, update the inputs, source archive and checksums together.
+A repository build extracts pinned source into `build/source`. The release source archive includes these dependencies in `upstream`, which takes priority when present. To rebuild a modified native library, remove `build/runtime.version` and rebuild from your edited source tree. CMake builds eSpeak NG, piper-phonemize, fmt, spdlog and Piper under `build/native` with the pinned ONNX Runtime 1.14.1 SDK. When shipping dependency changes, update the corresponding source archive, checksums and notices together.
 
 - The Windows runtime uses rhasspy/piper 2023.11.14-2 (38917ffd8c0e219c6581d73e07b30ef1d572fce1). The native source, version, license and CMake files are included. Unused training scripts, example audio and the test model are excluded.
 - That release fetched two branch heads at build time. The corresponding snapshots were identified from the upstream history at release time. Piper-phonemize is fccd4f335aa68ac0b72600822f34d84363daa2bf (2023.11.14-4). The rhasspy eSpeak NG fork is 0f65aa301e0d6bae5e172cc74197d32a6182200f. The legacy speak_lib.h symlink is provided as an identical header copy for Windows. Sonic is included for CMake configuration, with libsonic disabled.
@@ -62,13 +41,18 @@ The output goes to build/piper-native/piper. The script builds eSpeak NG, piper-
 
 ## Prepare a release
 
-These steps are for maintainers. From a clean checkout, build the app with prerecorded previews and package the release files.
+From a clean checkout, run the following command in a Visual Studio Developer Command Prompt.
 
-    .\build.ps1 -Samples
-    .\package.ps1
+```bat
+msbuild Release.proj
+```
 
-The [Windows workflow](.github/workflows/windows.yml) can also prepare the files on request. It runs only when started manually and leaves publication to the maintainer.
+This builds Release x64, generates 22 spoken previews and creates these files in `build\release`.
 
-1. Extract `MyVoice-Windows.zip` to an empty folder. Check Settings → About & licenses, previews, playback, all languages and a virtual cable if available.
-2. Publish `MyVoice-Windows.zip`, `MyVoice-Source.zip` and `SHA256SUMS.txt` together. Keep the matching source available while offering binaries.
-3. Link to `MyVoice-Source.zip` in the release notes. It includes the build scripts and third-party source trees that GitHub’s automatic source archive omits.
+- `MyVoice-Windows.zip` contains the portable app, runtime libraries, models, previews and notices.
+- `MyVoice-Source.zip` contains the matching projects, build tools and third-party sources.
+- `SHA256SUMS.txt` contains the checksums for both archives.
+
+Extract the Windows ZIP into an empty folder and check previews, playback, each language, virtual cable routing and **Settings → About & licenses**. Publish all three files together. Keep the matching source accessible while offering the Windows download.
+
+The [manual Windows workflow](.github/workflows/windows.yml) prepares the same files for review. Publication is a separate step.

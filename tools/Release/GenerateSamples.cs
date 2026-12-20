@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Threading;
 
 namespace MyVoice
@@ -10,12 +11,12 @@ namespace MyVoice
         {
             try
             {
-                var directory = Directory.CreateDirectory("build/samples");
+                var directory = Directory.CreateDirectory("voice/samples");
                 using (var worker = new VoiceWorker(Path.GetFullPath("voice")))
                 {
                     var voices = VoiceCatalog.Bundled(worker);
                     if (voices.Count != 22)
-                        throw new InvalidOperationException("Missing voice files. Run build.ps1 to restore them.");
+                        throw new InvalidOperationException("Missing voice files. Rebuild the solution to restore them.");
 
                     foreach (var voice in voices)
                     {
@@ -26,6 +27,7 @@ namespace MyVoice
                         string file = Path.Combine(directory.FullName, voice.SampleName + ".wav");
                         File.WriteAllBytes(file, Pcm.ToWav(samples));
                     }
+                    File.WriteAllLines("previews.txt", voices.Select(v => "voice/samples/" + v.SampleName + ".wav"));
                 }
                 return 0;
             }

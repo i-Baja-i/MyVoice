@@ -53,8 +53,6 @@ namespace MyVoice
         public void RefreshOutputs()
         {
             Outputs.Clear();
-            string mic = Microphone.Find();
-            if (mic != null) Outputs.Add(new AudioDevice(mic, "MyVoice microphone"));
             Outputs.Add(new AudioDevice(AudioDevice.WindowsDefault, "Windows default"));
             CableError = null;
             try
@@ -120,14 +118,9 @@ namespace MyVoice
 
         protected virtual void Play(byte[] pcm, AudioDevice output, CancellationToken token)
         {
-            if (output.IsEndpoint)
-            {
-                Cable.Play(output.Id, pcm, token);
-                return;
-            }
             if (!output.IsDefault)
             {
-                Microphone.Play(output.Id, pcm, token);
+                Cable.Play(output.Id, pcm, token);
                 return;
             }
 

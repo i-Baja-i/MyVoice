@@ -338,9 +338,6 @@
   <data name="Mic.SelectCableHint" xml:space="preserve">
     <value>For chat, choose {0} under Output and its matching microphone in your chat app.</value>
   </data>
-  <data name="Mic.SelectDriverHint" xml:space="preserve">
-    <value>Choose MyVoice microphone above to send your speech directly to chat.</value>
-  </data>
   <data name="Mic.TestInstructions" xml:space="preserve">
     <value>Open Windows Recording, click Done and send a message. Watch the meter next to your microphone.</value>
   </data>

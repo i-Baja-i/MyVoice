@@ -338,9 +338,6 @@
   <data name="Mic.SelectCableHint" xml:space="preserve">
     <value>Para hablar en el chat, elige {0} en Salida y el micrófono correspondiente en la aplicación de chat.</value>
   </data>
-  <data name="Mic.SelectDriverHint" xml:space="preserve">
-    <value>Elige el micrófono MyVoice para enviar la voz al chat.</value>
-  </data>
   <data name="Mic.TestInstructions" xml:space="preserve">
     <value>Abre los dispositivos de grabación de Windows, pulsa Listo y envía un mensaje. Observa el medidor del micrófono.</value>
   </data>

@@ -9,14 +9,15 @@
     <AssemblyName>MyVoice</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <PlatformTarget>x64</PlatformTarget>
-    <RepoRoot>$(MSBuildProjectDirectory)\..\..\</RepoRoot>
-    <BaseIntermediateOutputPath>$(RepoRoot)build\obj\MyVoice\</BaseIntermediateOutputPath>
-    <OutputPath>$(RepoRoot)</OutputPath>
-    <ApplicationIcon>$(RepoRoot)build\MyVoice.ico</ApplicationIcon>
+    <BaseIntermediateOutputPath>..\..\build\obj\MyVoice\</BaseIntermediateOutputPath>
     <Deterministic>true</Deterministic>
     <CodePage>65001</CodePage>
   </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+  <PropertyGroup>
+    <OutputPath>$(AppDir)</OutputPath>
+    <ApplicationIcon>$(GeneratedDir)MyVoice.ico</ApplicationIcon>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
@@ -33,9 +34,6 @@
     <StartupObject>MyVoice.GenerateSamples</StartupObject>
     <IntermediateOutputPath>$(RepoRoot)build\obj\Samples\$(Configuration)\</IntermediateOutputPath>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(StageBuild)' == 'true' Or '$(GenerateSamples)' == 'true'">
-    <OutputPath>$(RepoRoot)build\</OutputPath>
-  </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -49,8 +47,8 @@
     <Reference Include="UIAutomationTypes" />
     <Reference Include="netstandard" />
     <Reference Include="LibNMeCab">
-      <HintPath>$(RepoRoot)LibNMeCab.dll</HintPath>
-      <Private Condition="'$(StageBuild)' != 'true' And '$(GenerateSamples)' != 'true'">false</Private>
+      <HintPath>$(AppDir)LibNMeCab.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <ProjectReference Include="..\VoiceHost\VoiceHost.vcxproj" Condition="'$(GenerateSamples)' != 'true'">
       <Project>{E20E41AA-C28E-492C-A26E-FFAB9CD6A7EE}</Project>
@@ -69,7 +67,6 @@
     <Compile Include="Languages.cs" />
     <Compile Include="Localization.cs" />
     <Compile Include="MenuOptions.cs" />
-    <Compile Include="Microphone.cs" />
     <Compile Include="Pcm.cs" />
     <Compile Include="Preferences.cs" />
     <Compile Include="PresetEditor.cs" />
@@ -81,25 +78,24 @@
     <Compile Include="VoiceCatalog.cs" />
     <Compile Include="VoicePacks.cs" />
     <Compile Include="VoiceWorker.cs" />
-    <Compile Include="..\..\scripts\GenerateSamples.cs" Condition="'$(GenerateSamples)' == 'true'" />
+    <Compile Include="..\..\tools\Release\GenerateSamples.cs" Condition="'$(GenerateSamples)' == 'true'" />
   </ItemGroup>
   <!-- App and Localization load these streams directly from the main assembly. -->
   <ItemGroup>
     <EmbeddedResource Include="Main.xaml" LogicalName="Main.xaml" />
-    <EmbeddedResource Include="Localization\Strings.en.resx" WithCulture="false" LogicalName="Strings.en.resources" />
-    <EmbeddedResource Include="Localization\Strings.es.resx" WithCulture="false" LogicalName="Strings.es.resources" />
-    <EmbeddedResource Include="Localization\Strings.ja.resx" WithCulture="false" LogicalName="Strings.ja.resources" />
-    <EmbeddedResource Include="Localization\Strings.ru.resx" WithCulture="false" LogicalName="Strings.ru.resources" />
-    <EmbeddedResource Include="Localization\VoiceSamples.resx" WithCulture="false" LogicalName="VoiceSamples.resources" />
-    <None Include="Localization\Test-Strings.ps1" />
+    <None Include="Localization\*.resx" />
     <None Include="Localization\README.md" />
+    <EmbeddedResource Include="$(GeneratedDir)Strings.en.resources" WithCulture="false" LogicalName="Strings.en.resources" />
+    <EmbeddedResource Include="$(GeneratedDir)Strings.es.resources" WithCulture="false" LogicalName="Strings.es.resources" />
+    <EmbeddedResource Include="$(GeneratedDir)Strings.ja.resources" WithCulture="false" LogicalName="Strings.ja.resources" />
+    <EmbeddedResource Include="$(GeneratedDir)Strings.ru.resources" WithCulture="false" LogicalName="Strings.ru.resources" />
+    <EmbeddedResource Include="$(GeneratedDir)VoiceSamples.resources" WithCulture="false" LogicalName="VoiceSamples.resources" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <Target Name="CheckTranslations" BeforeTargets="PrepareResources" Condition="'$(DesignTimeBuild)' != 'true'">
-    <Exec EnvironmentVariables="PSModulePath=" Command="$(MyVoiceShell) -File Localization\Test-Strings.ps1" />
-  </Target>
-  <Target Name="RenderIcon" BeforeTargets="CoreCompile" Condition="'$(DesignTimeBuild)' != 'true'"
-          Inputs="Main.xaml;$(RepoRoot)scripts\New-Icon.ps1" Outputs="$(ApplicationIcon)">
-    <Exec EnvironmentVariables="PSModulePath=" WorkingDirectory="$(RepoRoot)" Command="$(MyVoiceShell) -STA -File scripts\New-Icon.ps1" />
+  <Target Name="CreateAppResources" BeforeTargets="PrepareForBuild"
+          DependsOnTargets="BuildMyVoiceTools" Condition="'$(DesignTimeBuild)' != 'true'"
+          Inputs="Main.xaml;@(None);$(BuildTool)"
+          Outputs="$(ApplicationIcon);@(EmbeddedResource->WithMetadataValue('WithCulture', 'false'))">
+    <Exec WorkingDirectory="$(RepoRoot)" Command="&quot;$(BuildTool)&quot; resources &quot;$(GeneratedDir).&quot;" />
   </Target>
 </Project>

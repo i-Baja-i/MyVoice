@@ -6,14 +6,13 @@ MyVoice is a free text-to-speech app for Windows. Type a message to hear it on y
 
 MyVoice is available as source code for Windows x64. A Windows download is planned for a later release.
 
-Install the [build tools](BUILDING.md#requirements), then clone this repo or extract **Code → Download ZIP**. Choose either way to build the app.
+1. Install the [Visual Studio build tools](BUILDING.md#requirements). Clone the repository or extract **Code → Download ZIP**.
+2. Open [MyVoice.sln](MyVoice.sln), select **Debug | x64** and press **F5**.
+3. Pick a voice and click **Preview**. You can listen on headphones or speakers before setting up a virtual cable.
 
-- **Visual Studio** — Open [MyVoice.sln](MyVoice.sln), select **Release | x64**, then choose **Build → Build Solution**.
-- **Command line** — From the repository folder, run `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\build.ps1`. If you already use PowerShell 7, run `.\build.ps1` there.
+The first build downloads about 880 MB for the speech engines and all 22 voice options. Speech runs offline after setup. The Debug app is in `build\bin\Debug`.
 
-Visual Studio uses the Windows PowerShell that comes with Windows. PowerShell 7 is optional. The first build downloads about 880 MB for the speech tools and all 22 voice options.
-
-Open **MyVoice.exe** in the repository folder and click **Preview**. You can listen offline through headphones or speakers. Use a virtual cable to send speech to a call.
+For a Release build, run `msbuild MyVoice.sln /p:Configuration=Release /p:Platform=x64` in a Visual Studio Developer Command Prompt.
 
 ## Speak in a call
 

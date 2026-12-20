@@ -15,12 +15,12 @@ Each interface language has its own resource file. The same key identifies a con
 1. Find the screen in the English file. Entries are grouped by feature and sorted within each section.
 2. Use the same key in the other three files. Keep placeholders such as `{0}` and `{1}` intact. Their order may change.
 3. Use `{DynamicResource Home.Speak}` in XAML or `TextFor("Home.Speak")` in the window code. Keep device IDs, voice model IDs, filenames and user text separate.
-4. Run `.\build.ps1` from the project root. Switch to the language you edited and check the narrowest window size.
+4. Build the solution in Visual Studio. Switch to the language you edited and check the narrowest window size.
 
 ## Choosing the right language
 
 - Menus, tips and status messages use the interface language.
 - The six `Quick.*` entries and preview sentences use the speaking language. Saved phrases, drafts and pronunciation rules belong to the user.
-- In `VoiceSamples.resx`, `{0}` is the spoken name. Keep it in each translation. Regenerate the WAV files with `.\build.ps1 -Samples` before packaging.
+- In `VoiceSamples.resx`, `{0}` is the spoken name. Keep it in each translation. The release build regenerates the WAV files.
 
-[Test-Strings.ps1](Test-Strings.ps1) checks for missing, extra, empty or duplicate keys and mismatched placeholders. MSBuild embeds all translations in the app.
+[The resource builder](../../../tools/Build/Resources.cs) checks for missing, extra, empty or duplicate keys and mismatched placeholders. MSBuild embeds all translations in the app.

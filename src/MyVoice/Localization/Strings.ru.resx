@@ -338,9 +338,6 @@
   <data name="Mic.SelectCableHint" xml:space="preserve">
     <value>Для чата выберите {0} в поле «Выход», а в приложении для общения — соответствующий микрофон.</value>
   </data>
-  <data name="Mic.SelectDriverHint" xml:space="preserve">
-    <value>Выберите микрофон MyVoice для передачи речи в чат.</value>
-  </data>
   <data name="Mic.TestInstructions" xml:space="preserve">
     <value>Откройте устройства записи Windows, нажмите «Готово» и отправьте сообщение. Проверьте индикатор микрофона.</value>
   </data>

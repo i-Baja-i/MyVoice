@@ -85,7 +85,7 @@ namespace MyVoice
                 }
                 else UpdateLocalOption();
                 output.ItemsSource = speech.Outputs.ToArray();
-                playback.ItemsSource = speech.Outputs.Where(d => !d.IsDriver).ToArray();
+                playback.ItemsSource = speech.Outputs.ToArray();
                 // Keep a missing device's ID so reconnecting it restores the right route.
                 output.SelectedItem = String.IsNullOrEmpty(prefs.Output) ? speech.Outputs.FirstOrDefault() :
                     speech.Outputs.Find(d => d.Id == prefs.Output);
@@ -110,8 +110,7 @@ namespace MyVoice
             var device = SelectedOutput;
             var listener = SelectedPlayback;
             bool canMonitor = CanMonitor;
-            bool installed = speech != null && speech.Outputs.Any(d => d.IsDriver);
-            bool localOutput = device != null && !device.IsDriver && !device.IsCable;
+            bool localOutput = device != null && !device.IsCable;
             Label("TestInstructions").SetResourceReference(TextBlock.TextProperty, localOutput ? "Mic.PlaybackTest" : "Mic.TestInstructions");
             Label("PlaybackMissing").Visibility = listener == null ? Visibility.Visible : Visibility.Collapsed;
 
@@ -130,34 +129,31 @@ namespace MyVoice
             }
             else if (device.IsDefault)
             {
-                ShowRoute(TextFor("Mic.LocalPlayback"), TextFor("Mic.WindowsOutput"), TextFor("Mic.LocalTitle"), LocalPlaybackAdvice(installed));
+                ShowRoute(TextFor("Mic.LocalPlayback"), TextFor("Mic.WindowsOutput"), TextFor("Mic.LocalTitle"), LocalPlaybackAdvice());
             }
             else if (localOutput)
             {
                 ShowRoute(TextFor("Mic.Output"), device.Name, device.Name, TextFor("Mic.PlaybackHint"));
             }
-            else if (device.IsCable && device.RecordingName == null)
+            else if (device.RecordingName == null)
             {
                 ShowRoute(TextFor("Mic.CableOutput"), device.Name, TextFor("Mic.CheckCable"),
                     TextFor("Mic.MissingInputHint"));
             }
             else
             {
-                string micName = device.IsCable ? device.RecordingName : "Microphone (MyVoice)";
-                ShowRoute(TextFor("Mic.ChatInput"), micName, micName,
+                ShowRoute(TextFor("Mic.ChatInput"), device.RecordingName, device.RecordingName,
                     TextFor("Mic.ChatHint"));
             }
 
             UpdateStatus();
         }
 
-        string LocalPlaybackAdvice(bool installed)
+        string LocalPlaybackAdvice()
         {
             var cable = speech.Outputs.Find(d => d.IsCable);
             if (cable != null)
                 return String.Format(TextFor("Mic.SelectCableHint"), cable.Name);
-            if (installed)
-                return TextFor("Mic.SelectDriverHint");
 
             return speech.CableError ??
                 TextFor("Mic.NoCableHint");

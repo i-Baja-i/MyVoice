@@ -11,7 +11,7 @@ https://github.com/microsoft/onnxruntime/tree/v1.28.2
 The speech helper uses the eSpeak NG engine built alongside Piper.
 
 Piper Windows amd64, rebuilt from 2023.11.14-2 source with the pinned
-dependencies in scripts/dependencies.csv. See BUILDING.md in MyVoice-Source.zip.
+dependencies in tools/Build/dependencies.csv. See BUILDING.md in MyVoice-Source.zip.
 https://github.com/rhasspy/piper/releases/tag/2023.11.14-2
 https://github.com/rhasspy/piper/tree/2023.11.14-2
 https://github.com/rhasspy/piper-phonemize/tree/fccd4f335aa68ac0b72600822f34d84363daa2bf

@@ -43,9 +43,7 @@ namespace MyVoice
         }
 
         public bool IsDefault { get { return Id == WindowsDefault; } }
-        public bool IsEndpoint { get { return Id.StartsWith(Cable.Prefix, StringComparison.Ordinal); } }
-        public bool IsCable { get { return IsEndpoint && (Cable.IsCable(Adapter) || Cable.IsCable(Name)); } }
-        public bool IsDriver { get { return !IsDefault && !IsEndpoint; } }
+        public bool IsCable { get { return !IsDefault && (Cable.IsCable(Adapter) || Cable.IsCable(Name)); } }
     }
 
     internal sealed class Voice : MenuOption
