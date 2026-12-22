@@ -57,6 +57,7 @@ namespace MyVoice
             InitializeControls();
             InitializeThemes();
             InitializePresets();
+            InitializeKeybindings();
             InitializeDevices();
             InitializePacks();
             timer.Tick += CheckPlayback;
@@ -171,28 +172,25 @@ namespace MyVoice
                 if (!e.IsRepeat) CaptureKey(key, Keyboard.Modifiers);
                 return;
             }
-            if (e.Key == Key.Escape)
+            if (voice.IsDropDownOpen || output.IsDropDownOpen || playback.IsDropDownOpen ||
+                menuLanguage.IsDropDownOpen || voiceLanguage.IsDropDownOpen) return;
+            if (Get<Grid>("Home").Visibility != Visibility.Visible)
             {
-                if (voice.IsDropDownOpen || output.IsDropDownOpen || playback.IsDropDownOpen ||
-                    menuLanguage.IsDropDownOpen || voiceLanguage.IsDropDownOpen) return;
-                if (timer.IsEnabled) Stop();
-                else Page("Home");
-                e.Handled = true;
+                if (key == Key.Escape && Keyboard.Modifiers == ModifierKeys.None && !timer.IsEnabled)
+                {
+                    e.Handled = true;
+                    if (Get<Grid>("Editor").Visibility == Visibility.Visible) CancelEditor();
+                    else Page("Home");
+                }
                 return;
             }
-            if (Get<Grid>("Home").Visibility != Visibility.Visible) return;
-            Action action = null;
             int code = PresetKeys.Code(key, Keyboard.Modifiers);
-            int index = code == 0 ? -1 : Array.IndexOf(prefs.Bindings, code);
-            if (index >= 0 && !shortcuts.Active(index))
-                action = () => Send(currentPhrases[index]);
-            else if (key == Key.R && Keyboard.Modifiers == ModifierKeys.Control)
-                action = () => Send(last);
-            else if (key == Key.Return && draft.IsKeyboardFocused && Keyboard.Modifiers == ModifierKeys.None)
-                action = Submit;
-            if (action == null) return;
+            if (code == 0 || (key == Key.Return && Keyboard.Modifiers == ModifierKeys.None &&
+                Keyboard.FocusedElement is System.Windows.Controls.Primitives.ButtonBase)) return;
+            int index = Array.IndexOf(prefs.Bindings, code);
+            if (index < 0 || shortcuts.Active(index)) return;
             e.Handled = true;
-            if (!e.IsRepeat) action();
+            if (!e.IsRepeat) RunBinding(index);
         }
 
         void UpdateLevels()
@@ -256,7 +254,7 @@ namespace MyVoice
             Label("Status").SetResourceReference(TextBlock.ForegroundProperty, ready ? "ReadyInk" : "WarningInk");
             Get<Border>("StatusBox").SetResourceReference(Border.BackgroundProperty, ready ? "ReadyFill" : "WarningFill");
             Label("SpeakLabel").Text = TextFor(busy ? "Home.Enqueue" : "Home.Speak");
-            Label("Help").Text = busy ? TextFor("Home.Current") + " · " + active.Replace('\r', ' ').Replace('\n', ' ') : TextFor("Home.EnterHint");
+            Label("Help").Text = busy ? TextFor("Home.Current") + " · " + active.Replace('\r', ' ').Replace('\n', ' ') : ShortcutHelp();
             Button("Stop").IsEnabled = busy;
             Button("Repeat").IsEnabled = last != "";
             Button("Preview").IsEnabled = !busy && SelectedVoice != null && SelectedPlayback != null && playbackVolume.Value > 0;
@@ -269,7 +267,7 @@ namespace MyVoice
             UpdateNavigation();
             volume.IsEnabled = !busy;
             playbackVolume.IsEnabled = !busy;
-            Button("Edit").IsEnabled = !busy;
+            Button("Edit").IsEnabled = Button("QuickKeys").IsEnabled = !busy;
         }
 
         void UpdateNavigation()

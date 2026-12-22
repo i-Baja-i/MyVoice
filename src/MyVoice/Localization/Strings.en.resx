@@ -81,9 +81,6 @@
   <data name="Home.Enqueue" xml:space="preserve">
     <value>Add to queue</value>
   </data>
-  <data name="Home.EnterHint" xml:space="preserve">
-    <value>Enter to speak   ·   Shift + Enter for a new line</value>
-  </data>
   <data name="Home.HearMyself" xml:space="preserve">
     <value>Hear myself</value>
   </data>
@@ -115,19 +112,19 @@
     <value>queued</value>
   </data>
   <data name="Home.QueueFull" xml:space="preserve">
-    <value>Queue full. Wait for a phrase to finish or press Esc.</value>
+    <value>Queue full. Wait for a phrase to finish or click Stop.</value>
   </data>
   <data name="Home.Repeat" xml:space="preserve">
     <value>Repeat</value>
   </data>
   <data name="Home.RepeatHint" xml:space="preserve">
-    <value>Repeat the last phrase (Ctrl + R)</value>
+    <value>Repeat the last phrase</value>
   </data>
   <data name="Home.Speak" xml:space="preserve">
     <value>Speak</value>
   </data>
   <data name="Home.SpeakHint" xml:space="preserve">
-    <value>Speak the message (Enter)</value>
+    <value>Speak the message</value>
   </data>
   <data name="Home.Speed" xml:space="preserve">
     <value>Speed</value>
@@ -136,7 +133,7 @@
     <value>Stop</value>
   </data>
   <data name="Home.StopHint" xml:space="preserve">
-    <value>Stop speaking and clear the queue (Esc)</value>
+    <value>Stop speaking and clear the queue</value>
   </data>
   <data name="Home.Voice" xml:space="preserve">
     <value>Voice</value>
@@ -276,7 +273,7 @@
     <value>VB-CABLE is installed. Check that CABLE Input and CABLE Output are enabled in Windows Sound, then refresh.</value>
   </data>
   <data name="Cable.Download" xml:space="preserve">
-    <value>For calls, use your own cable or get VB-CABLE from VB-Audio. Donations are welcome.</value>
+    <value>For calls, use your own cable or get VB-CABLE from VB-Audio.</value>
   </data>
   <data name="Cable.Existing" xml:space="preserve">
     <value>VB-CABLE is available. Other apps using this cable may also be heard in your call.</value>
@@ -288,7 +285,7 @@
     <value>Set up VB-CABLE</value>
   </data>
   <data name="Cable.Optional" xml:space="preserve">
-    <value>Already have a cable or mixer? Choose it under Output. Otherwise, you can install VB-CABLE by VB-Audio. Donations are welcome.</value>
+    <value>Already have a cable or mixer? Choose it under Output. Otherwise, you can install VB-CABLE by VB-Audio.</value>
   </data>
   <data name="Cable.Refresh" xml:space="preserve">
     <value>Couldn’t check for VB-CABLE. Refresh the device list.</value>
@@ -396,11 +393,30 @@
   </data>
 
   <!-- Phrases and keyboard shortcuts -->
+  <data name="Keys.ClearAll" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="Keys.Hint" xml:space="preserve">
+    <value>Set shortcuts in Settings → Keybindings</value>
+  </data>
+  <data name="Keys.Instructions" xml:space="preserve">
+    <value>Click Unset or a shortcut, then press a combination like Ctrl+1, F8 or Num 2. Plain Enter and Esc work only in MyVoice.</value>
+  </data>
+  <data name="Keys.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Keys.SpeakHint" xml:space="preserve">
+    <value>{0} to speak   ·   Shift + Enter for a new line</value>
+  </data>
+  <data name="Keys.Title" xml:space="preserve">
+    <value>Keybindings</value>
+  </data>
+
   <data name="Presets.AppOnly" xml:space="preserve">
     <value>{0} is unavailable. Shortcuts work in MyVoice only.</value>
   </data>
   <data name="Presets.Assign" xml:space="preserve">
-    <value>Set shortcut</value>
+    <value>Unset</value>
   </data>
   <data name="Presets.Background" xml:space="preserve">
     <value>Use shortcuts while other apps are in focus</value>
@@ -409,25 +425,25 @@
     <value>Press keys…</value>
   </data>
   <data name="Presets.CaptureHint" xml:space="preserve">
-    <value>Esc cancels. Backspace clears this shortcut.</value>
+    <value>Tab cancels. Backspace or Delete clears the shortcut.</value>
   </data>
   <data name="Presets.Clear" xml:space="preserve">
     <value>Clear</value>
   </data>
   <data name="Presets.ClearHint" xml:space="preserve">
-    <value>Clear shortcut for phrase {0}</value>
+    <value>Clear shortcut for {0}</value>
   </data>
   <data name="Presets.Conflict" xml:space="preserve">
     <value>{0} is unavailable in Windows. Choose another shortcut or turn off background use.</value>
   </data>
   <data name="Presets.Duplicate" xml:space="preserve">
-    <value>Phrase {0} already uses this shortcut. Press a different combination.</value>
+    <value>{0} already uses this shortcut. Choose another.</value>
   </data>
   <data name="Presets.EmptyPhrase" xml:space="preserve">
     <value>Enter a phrase in each box.</value>
   </data>
   <data name="Presets.Instructions" xml:space="preserve">
-    <value>Click Set shortcut, then press a combination like Ctrl + 1, a function key or a numpad key. Unassigned presets still work by clicking.</value>
+    <value>Edit your six phrases here. Switch to Keybindings to assign shortcuts.</value>
   </data>
   <data name="Presets.ModifierRequired" xml:space="preserve">
     <value>Use Ctrl or Alt with this key, or press a function or numpad key.</value>
@@ -438,14 +454,8 @@
   <data name="Presets.ReservedKey" xml:space="preserve">
     <value>That key is reserved for typing or app controls. Choose another.</value>
   </data>
-  <data name="Presets.Save" xml:space="preserve">
-    <value>Save presets</value>
-  </data>
-  <data name="Presets.Shortcut" xml:space="preserve">
-    <value>Shortcut</value>
-  </data>
   <data name="Presets.ShortcutHint" xml:space="preserve">
-    <value>Shortcut for phrase {0}, {1}</value>
+    <value>Shortcut for {0}, {1}</value>
   </data>
   <data name="Presets.WindowsKey" xml:space="preserve">
     <value>Choose a shortcut without the Windows key.</value>

@@ -45,12 +45,15 @@ namespace MyVoice
             };
 
             var hear = Get<CheckBox>("HearMyself");
-            hear.Click += delegate
-            {
-                prefs.HearMyself = hear.IsChecked == true;
-                UpdateStatus();
-                draft.Focus();
-            };
+            hear.Click += delegate { SetMonitor(hear.IsChecked == true); };
+        }
+
+        void SetMonitor(bool enabled)
+        {
+            prefs.HearMyself = enabled;
+            Get<CheckBox>("HearMyself").IsChecked = enabled;
+            UpdateStatus();
+            draft.Focus();
         }
 
         void AudioSelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -226,10 +229,10 @@ namespace MyVoice
             var hear = Get<CheckBox>("HearMyself");
             hear.IsEnabled = canMonitor;
             hear.IsChecked = canMonitor && prefs.HearMyself;
-            hear.ToolTip = listener == null ? TextFor("Mic.PlaybackMissing") :
-                canMonitor ? TextFor("Mic.MonitorEnabledHint") + " · " + listener.DisplayName : TextFor("Mic.MonitorDisabledHint");
-            Button("Preview").ToolTip = listener == null ? TextFor("Mic.PlaybackMissing") :
-                TextFor("Home.PreviewHint") + " · " + listener.DisplayName;
+            hear.ToolTip = KeyTip(hear, Preferences.HearKey, listener == null ? TextFor("Mic.PlaybackMissing") :
+                canMonitor ? TextFor("Mic.MonitorEnabledHint") + " · " + listener.DisplayName : TextFor("Mic.MonitorDisabledHint"));
+            Button("Preview").ToolTip = KeyTip(Button("Preview"), Preferences.PreviewKey, listener == null ? TextFor("Mic.PlaybackMissing") :
+                TextFor("Home.PreviewHint") + " · " + listener.DisplayName);
 
             if (device == null)
             {

@@ -20,7 +20,7 @@ Enable VB-CABLE for calls
 3. Set Output to CABLE Input. In Discord or your game, choose CABLE Output
    as your microphone. Keep Playback set to your headphones or speakers.
 4. Click Test output and watch the mic meter in your chat app. Anyone in
-   the call can hear the sample. Click Done, type a message and press Enter.
+   the call can hear the sample. Click Done, type a message and click Speak.
 
 Already using another cable or mixer? Skip installation. For Virtual Audio
 Cable, select the same line in MyVoice and your chat app, such as Line 1.
@@ -30,14 +30,25 @@ their work at https://www.vb-cable.com/
 
 Everyday controls
 -----------------
-Enter speaks. Shift + Enter adds a line. Esc stops speech and clears the
-queue. Ctrl + R repeats the last message.
+Click Speak to read your message. Enter adds a new line by default.
+Stop ends speech and clears the queue. Repeat speaks the last message.
 
 Output volume controls what you send. Playback volume controls Preview
 and Hear myself. Turn on Hear myself to listen while you speak in a call.
 
-Edit presets lets you save six phrases and assign shortcuts. To use them
-in a game, enable "Use shortcuts while other apps are in focus".
+Edit presets lets you change your six phrases. The Keybindings tab beside
+it also opens from Settings > Keybindings or the keyboard icon on the
+home screen. All shortcuts start unset on a new profile.
+
+Click Unset or a current shortcut, press your preferred keys, then click
+Save. Tab cancels capture. Clear removes one shortcut. Clear all resets
+every shortcut and turns off background use. You can assign Enter to
+Speak, Esc to Stop and Ctrl + R to Repeat. Shift + Enter adds a new line.
+
+To use shortcuts in a game, enable "Use shortcuts while other apps are in
+focus". They work while the main screen is open, even when minimized.
+Plain Enter and Esc stay local to MyVoice. Choose keys you don't use in
+other apps. The settings and editing pages pause background shortcuts.
 
 Pronunciation lets you change how words sound. Add one rule per line.
 For example, try "ty = thank you" or "weirbo = weir beau" without quotes.

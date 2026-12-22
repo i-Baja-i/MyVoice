@@ -81,9 +81,6 @@
   <data name="Home.Enqueue" xml:space="preserve">
     <value>待機列に追加</value>
   </data>
-  <data name="Home.EnterHint" xml:space="preserve">
-    <value>Enter で読み上げ   ·   Shift + Enter で改行</value>
-  </data>
   <data name="Home.HearMyself" xml:space="preserve">
     <value>自分でも聞く</value>
   </data>
@@ -115,19 +112,19 @@
     <value>待機中</value>
   </data>
   <data name="Home.QueueFull" xml:space="preserve">
-    <value>待機列がいっぱいです。読み上げが終わるまで待つか、Esc を押してください。</value>
+    <value>待機列がいっぱいです。読み上げが終わるまで待つか、停止を押してください。</value>
   </data>
   <data name="Home.Repeat" xml:space="preserve">
     <value>繰り返す</value>
   </data>
   <data name="Home.RepeatHint" xml:space="preserve">
-    <value>直前の文を繰り返す (Ctrl + R)</value>
+    <value>直前の文を繰り返す</value>
   </data>
   <data name="Home.Speak" xml:space="preserve">
     <value>読み上げ</value>
   </data>
   <data name="Home.SpeakHint" xml:space="preserve">
-    <value>メッセージを読み上げる (Enter)</value>
+    <value>メッセージを読み上げる</value>
   </data>
   <data name="Home.Speed" xml:space="preserve">
     <value>速度</value>
@@ -136,7 +133,7 @@
     <value>停止</value>
   </data>
   <data name="Home.StopHint" xml:space="preserve">
-    <value>読み上げを止めて待機中の文を消す (Esc)</value>
+    <value>読み上げを止めて待機中の文を消す</value>
   </data>
   <data name="Home.Voice" xml:space="preserve">
     <value>音声</value>
@@ -276,7 +273,7 @@
     <value>VB-CABLE はインストール済みです。Windows のサウンド設定で CABLE Input と CABLE Output を有効にしてから更新してください。</value>
   </data>
   <data name="Cable.Download" xml:space="preserve">
-    <value>通話にはお使いのケーブルか、VB-Audio の VB-CABLE をご利用ください。寄付も歓迎しています。</value>
+    <value>通話にはお使いのケーブルか、VB-Audio の VB-CABLE をご利用ください。</value>
   </data>
   <data name="Cable.Existing" xml:space="preserve">
     <value>VB-CABLE を使用できます。同じケーブルを使う他のアプリの音声も通話相手に聞こえる場合があります。</value>
@@ -288,7 +285,7 @@
     <value>VB-CABLE をセットアップ</value>
   </data>
   <data name="Cable.Optional" xml:space="preserve">
-    <value>ケーブルやミキサーをお持ちの場合は出力で選んでください。VB-Audio の VB-CABLE をインストールすることもできます。寄付も歓迎しています。</value>
+    <value>ケーブルやミキサーをお持ちの場合は出力で選んでください。VB-Audio の VB-CABLE をインストールすることもできます。</value>
   </data>
   <data name="Cable.Refresh" xml:space="preserve">
     <value>VB-CABLE の状態を確認できませんでした。機器一覧を更新してください。</value>
@@ -396,11 +393,30 @@
   </data>
 
   <!-- Phrases and keyboard shortcuts -->
+  <data name="Keys.ClearAll" xml:space="preserve">
+    <value>すべて解除</value>
+  </data>
+  <data name="Keys.Hint" xml:space="preserve">
+    <value>設定 → キー割り当て でショートカットを設定できます</value>
+  </data>
+  <data name="Keys.Instructions" xml:space="preserve">
+    <value>割り当て欄を選び、キーの組み合わせ、ファンクションキー、テンキーのいずれかを押します。Enter と Esc の単独使用は MyVoice 内のみです。</value>
+  </data>
+  <data name="Keys.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Keys.SpeakHint" xml:space="preserve">
+    <value>{0} で読み上げ   ·   Shift + Enter で改行</value>
+  </data>
+  <data name="Keys.Title" xml:space="preserve">
+    <value>キー割り当て</value>
+  </data>
+
   <data name="Presets.AppOnly" xml:space="preserve">
     <value>{0} は使用できません。ショートカットは MyVoice 内でのみ使えます。</value>
   </data>
   <data name="Presets.Assign" xml:space="preserve">
-    <value>キーを設定</value>
+    <value>未設定</value>
   </data>
   <data name="Presets.Background" xml:space="preserve">
     <value>他のアプリを使用中もショートカットを有効にする</value>
@@ -409,25 +425,25 @@
     <value>キーを押す…</value>
   </data>
   <data name="Presets.CaptureHint" xml:space="preserve">
-    <value>Esc で中止、Backspace で解除します。</value>
+    <value>Tab でキャンセル、Backspace または Delete で解除します。</value>
   </data>
   <data name="Presets.Clear" xml:space="preserve">
     <value>消去</value>
   </data>
   <data name="Presets.ClearHint" xml:space="preserve">
-    <value>定型文 {0} のキーを解除</value>
+    <value>{0} の割り当てを解除</value>
   </data>
   <data name="Presets.Conflict" xml:space="preserve">
     <value>Windows で {0} を使えません。別のキーを選ぶか、バックグラウンド使用をオフにしてください。</value>
   </data>
   <data name="Presets.Duplicate" xml:space="preserve">
-    <value>定型文 {0} が使用中です。別のキーを選んでください。</value>
+    <value>このキーは「{0}」に割り当て済みです。別のキーを選んでください。</value>
   </data>
   <data name="Presets.EmptyPhrase" xml:space="preserve">
     <value>すべての欄に定型文を入力してください。</value>
   </data>
   <data name="Presets.Instructions" xml:space="preserve">
-    <value>「キーを設定」を押し、Ctrl + 1 などの組み合わせ、ファンクションキー、テンキーのいずれかを押します。未設定でもクリックで使えます。</value>
+    <value>6つのフレーズを編集します。「キー割り当て」でショートカットを設定できます。</value>
   </data>
   <data name="Presets.ModifierRequired" xml:space="preserve">
     <value>Ctrl または Alt と組み合わせるか、ファンクションキーかテンキーを使います。</value>
@@ -438,14 +454,8 @@
   <data name="Presets.ReservedKey" xml:space="preserve">
     <value>このキーは入力または操作に使います。別のキーを選んでください。</value>
   </data>
-  <data name="Presets.Save" xml:space="preserve">
-    <value>定型文を保存</value>
-  </data>
-  <data name="Presets.Shortcut" xml:space="preserve">
-    <value>ショートカット</value>
-  </data>
   <data name="Presets.ShortcutHint" xml:space="preserve">
-    <value>定型文 {0} のキー、{1}</value>
+    <value>{0} の割り当て、{1}</value>
   </data>
   <data name="Presets.WindowsKey" xml:space="preserve">
     <value>Windows キーなしで指定してください。</value>

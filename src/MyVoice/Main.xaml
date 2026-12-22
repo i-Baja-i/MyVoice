@@ -106,6 +106,31 @@
         <TextBlock Text="{Binding}"/>
       </StackPanel>
     </DataTemplate>
+    <Style x:Key="EditorTab" TargetType="TabItem">
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TabItem">
+            <Border Name="Tab" Background="Transparent" Padding="12,7" CornerRadius="9" Cursor="Hand"
+                    TextElement.Foreground="{DynamicResource Muted}" TextElement.FontSize="15" TextElement.FontWeight="SemiBold">
+              <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Tab" Property="Background" Value="{DynamicResource HoverBrush}"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Tab" Property="Background" Value="{DynamicResource Tint}"/>
+                <Setter TargetName="Tab" Property="TextElement.Foreground" Value="{DynamicResource Accent}"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Tab" Property="TextElement.Foreground" Value="{DynamicResource FocusBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
     <Style x:Key="TitleAction" TargetType="Button" BasedOn="{StaticResource Link}">
       <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
       <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
@@ -425,7 +450,7 @@
           <TextBlock Name="Hint" Text="{DynamicResource Home.DraftHint}" Foreground="{DynamicResource HintBrush}" FontSize="21" Margin="2,0,0,0" IsHitTestVisible="False"/>
           <DockPanel Grid.Row="1" Margin="2,5,1,0" TextElement.Foreground="{DynamicResource Muted}" TextElement.FontSize="13">
             <TextBlock Name="Count" DockPanel.Dock="Right" Text="0 / 2000"/>
-            <TextBlock Name="Help" Text="{DynamicResource Home.EnterHint}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Name="Help" Text="{DynamicResource Keys.Hint}" TextTrimming="CharacterEllipsis"/>
           </DockPanel>
         </Grid>
       </Border>
@@ -434,19 +459,19 @@
           <ColumnDefinition Width="1.6*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/>
           <ColumnDefinition Width="10"/><ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Button Name="Speak" Style="{StaticResource Primary}" AutomationProperties.Name="{DynamicResource Home.Speak}" ToolTip="{DynamicResource Home.SpeakHint}" FontSize="16">
+        <Button Name="Speak" Style="{StaticResource Primary}" AutomationProperties.Name="{DynamicResource Home.Speak}" FontSize="16">
           <StackPanel Orientation="Horizontal">
             <Path Data="M0 6 V10 M5 3 V13 M10 0 V16 M15 5 V11 M20 7 V9" Stroke="{DynamicResource OnAccent}" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"/>
             <TextBlock Name="SpeakLabel" Text="{DynamicResource Home.Speak}" Margin="10,0,0,1"/>
           </StackPanel>
         </Button>
-        <Button Name="Stop" Grid.Column="2" ToolTip="{DynamicResource Home.StopHint}" AutomationProperties.Name="{DynamicResource Home.Stop}">
+        <Button Name="Stop" Grid.Column="2" AutomationProperties.Name="{DynamicResource Home.Stop}">
           <StackPanel Orientation="Horizontal">
             <Rectangle Fill="{DynamicResource StopBrush}" Width="11" Height="11" RadiusX="2" RadiusY="2"/>
-            <TextBlock Text="{DynamicResource Home.Stop}" Margin="8,0,0,0"/><TextBlock Text="Esc" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource Muted}" Margin="7,2,0,0"/>
+            <TextBlock Text="{DynamicResource Home.Stop}" Margin="8,0,0,0"/>
           </StackPanel>
         </Button>
-        <Button Name="Repeat" Grid.Column="4" ToolTip="{DynamicResource Home.RepeatHint}" AutomationProperties.Name="{DynamicResource Home.Repeat}">
+        <Button Name="Repeat" Grid.Column="4" AutomationProperties.Name="{DynamicResource Home.Repeat}">
           <StackPanel Orientation="Horizontal">
             <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" VerticalAlignment="Center" Margin="0,0,8,0"/>
             <TextBlock Text="{DynamicResource Home.Repeat}"/>
@@ -456,6 +481,10 @@
       <StackPanel Grid.Row="2" Margin="0,15,0,0">
         <DockPanel Margin="0,0,0,6">
           <Button Name="Edit" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{DynamicResource Home.EditPresets}" Margin="0,0,-7,0"/>
+          <Button Name="QuickKeys" DockPanel.Dock="Right" Style="{StaticResource Link}" Margin="0,0,4,0"
+                  ToolTip="{DynamicResource Keys.Title}" AutomationProperties.Name="{DynamicResource Keys.Title}">
+            <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="17" Text="&#xE765;"/>
+          </Button>
           <TextBlock Text="{DynamicResource Home.Presets}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
         </DockPanel>
         <UniformGrid Name="Quick" Columns="3" Rows="2" Margin="-4,0,-4,0"/>
@@ -583,6 +612,14 @@
         </Grid>
         <TextBlock Style="{StaticResource Info}" Margin="0,0,0,14"
                    Text="{DynamicResource Languages.FilterHint}"/>
+        <Button Name="OpenKeys" Margin="0,0,0,14" HorizontalContentAlignment="Stretch"
+                IsEnabled="{Binding IsEnabled,ElementName=AddPack}">
+          <DockPanel>
+            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76C;" DockPanel.Dock="Right" FontSize="13" VerticalAlignment="Center"/>
+            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE765;" FontSize="17" Margin="0,0,10,0" VerticalAlignment="Center"/>
+            <TextBlock Text="{DynamicResource Keys.Title}"/>
+          </DockPanel>
+        </Button>
         <Border Background="{DynamicResource Tint}" Padding="16,13" CornerRadius="15">
           <StackPanel>
             <TextBlock Text="{DynamicResource Packs.Title}" FontSize="16" FontWeight="SemiBold"/>
@@ -693,26 +730,54 @@
       </StackPanel>
     </Grid>
     <Grid Name="Editor" Visibility="Collapsed">
-      <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-      <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel>
-          <TextBlock Text="{DynamicResource Home.EditPresets}" FontSize="22" FontWeight="SemiBold"/>
-          <TextBlock Style="{StaticResource Info}" Margin="0,5,0,12" Text="{DynamicResource Presets.Instructions}"/>
-          <DockPanel>
-            <TextBlock DockPanel.Dock="Right" Width="192" Text="{DynamicResource Presets.Shortcut}" Style="{StaticResource Label}"/>
-            <TextBlock Text="{DynamicResource Presets.Phrase}" Style="{StaticResource Label}"/>
-          </DockPanel>
-          <StackPanel Name="Fields"/>
-          <CheckBox Name="BackgroundKeys" Cursor="Hand" Margin="0,12,0,0" Padding="6,0,0,0" VerticalContentAlignment="Center"
-                    Content="{DynamicResource Presets.Background}"/>
-        </StackPanel>
-      </ScrollViewer>
+      <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <TabControl Name="EditorTabs" ItemContainerStyle="{StaticResource EditorTab}">
+        <TabControl.Template>
+          <ControlTemplate TargetType="TabControl">
+            <DockPanel>
+              <TabPanel DockPanel.Dock="Top" IsItemsHost="True" Margin="0,0,0,8"/>
+              <ContentPresenter Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
+            </DockPanel>
+          </ControlTemplate>
+        </TabControl.Template>
+        <TabItem Name="PhraseTab" Header="{DynamicResource Home.EditPresets}">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Info}" Margin="0,5,0,12" Text="{DynamicResource Presets.Instructions}"/>
+              <StackPanel Name="Fields"/>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Name="Keybindings" Header="{DynamicResource Keys.Title}">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <TextBlock Style="{StaticResource Info}" Text="{DynamicResource Keys.Instructions}" Margin="0,0,0,6"/>
+            <ScrollViewer Name="KeyScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <StackPanel>
+                <StackPanel Name="KeyActions"/>
+                <TextBlock Text="{DynamicResource Home.Presets}" Style="{StaticResource Label}" Margin="0,6,0,5"/>
+                <StackPanel Name="KeyPhrases"/>
+              </StackPanel>
+            </ScrollViewer>
+            <CheckBox Name="BackgroundKeys" Grid.Row="2" Cursor="Hand" Margin="0,8,0,0" Padding="6,0,0,0" VerticalContentAlignment="Center">
+              <TextBlock Text="{DynamicResource Presets.Background}" TextWrapping="Wrap"/>
+            </CheckBox>
+          </Grid>
+        </TabItem>
+      </TabControl>
       <StackPanel Grid.Row="1">
-        <TextBlock Name="KeyNotice" TextWrapping="Wrap" FontSize="13" Margin="0,3,0,0" Foreground="{DynamicResource WarningInk}" AutomationProperties.LiveSetting="Polite"/>
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-          <Button Name="Cancel" Content="{DynamicResource Common.Cancel}" Width="100" Height="41" Margin="0,0,10,0"/>
-          <Button Name="Save" Content="{DynamicResource Presets.Save}" Style="{StaticResource Primary}" Width="135" Height="41"/>
-        </StackPanel>
+        <TextBlock Name="KeyNotice" TextWrapping="Wrap" FontSize="13" Margin="0,4,0,0" Foreground="{DynamicResource WarningInk}" AutomationProperties.LiveSetting="Polite">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+        <DockPanel Margin="0,8,0,0">
+          <Button Name="Save" DockPanel.Dock="Right" Content="{DynamicResource Keys.Save}" Style="{StaticResource Primary}" MinWidth="125" Height="41"/>
+          <Button Name="Cancel" DockPanel.Dock="Right" Content="{DynamicResource Common.Cancel}" MinWidth="100" Height="41" Margin="0,0,10,0"/>
+          <Button Name="ClearKeys" HorizontalAlignment="Left" Style="{StaticResource Link}" Content="{DynamicResource Keys.ClearAll}"/>
+        </DockPanel>
       </StackPanel>
     </Grid>
     </Grid>

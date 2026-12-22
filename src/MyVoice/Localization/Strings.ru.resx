@@ -81,9 +81,6 @@
   <data name="Home.Enqueue" xml:space="preserve">
     <value>В очередь</value>
   </data>
-  <data name="Home.EnterHint" xml:space="preserve">
-    <value>Enter — озвучить   ·   Shift + Enter — новая строка</value>
-  </data>
   <data name="Home.HearMyself" xml:space="preserve">
     <value>Слышать себя</value>
   </data>
@@ -115,19 +112,19 @@
     <value>в очереди</value>
   </data>
   <data name="Home.QueueFull" xml:space="preserve">
-    <value>Очередь полна. Дождитесь конца фразы или нажмите Esc.</value>
+    <value>Очередь полна. Дождитесь конца фразы или нажмите «Стоп».</value>
   </data>
   <data name="Home.Repeat" xml:space="preserve">
     <value>Повтор</value>
   </data>
   <data name="Home.RepeatHint" xml:space="preserve">
-    <value>Повторить последнюю фразу (Ctrl + R)</value>
+    <value>Повторить последнюю фразу</value>
   </data>
   <data name="Home.Speak" xml:space="preserve">
     <value>Озвучить</value>
   </data>
   <data name="Home.SpeakHint" xml:space="preserve">
-    <value>Озвучить сообщение (Enter)</value>
+    <value>Озвучить сообщение</value>
   </data>
   <data name="Home.Speed" xml:space="preserve">
     <value>Темп</value>
@@ -136,7 +133,7 @@
     <value>Стоп</value>
   </data>
   <data name="Home.StopHint" xml:space="preserve">
-    <value>Остановить речь и очистить очередь (Esc)</value>
+    <value>Остановить речь и очистить очередь</value>
   </data>
   <data name="Home.Voice" xml:space="preserve">
     <value>Голос</value>
@@ -276,7 +273,7 @@
     <value>VB-CABLE уже установлен. Включите CABLE Input и CABLE Output в настройках звука Windows и обновите список.</value>
   </data>
   <data name="Cable.Download" xml:space="preserve">
-    <value>Для звонков выберите свой кабель или скачайте VB-CABLE с сайта VB-Audio. Пожертвования приветствуются.</value>
+    <value>Для звонков выберите свой кабель или скачайте VB-CABLE с сайта VB-Audio.</value>
   </data>
   <data name="Cable.Existing" xml:space="preserve">
     <value>VB-CABLE доступен. Собеседники могут услышать и другие приложения, использующие этот кабель.</value>
@@ -288,7 +285,7 @@
     <value>Установить VB-CABLE</value>
   </data>
   <data name="Cable.Optional" xml:space="preserve">
-    <value>Если у вас уже есть кабель или микшер, выберите его для вывода. Можно также установить VB-CABLE от VB-Audio. Пожертвования приветствуются.</value>
+    <value>Если у вас уже есть кабель или микшер, выберите его для вывода. Можно также установить VB-CABLE от VB-Audio.</value>
   </data>
   <data name="Cable.Refresh" xml:space="preserve">
     <value>Не удалось проверить наличие VB-CABLE. Обновите список устройств.</value>
@@ -396,11 +393,30 @@
   </data>
 
   <!-- Phrases and keyboard shortcuts -->
+  <data name="Keys.ClearAll" xml:space="preserve">
+    <value>Сбросить всё</value>
+  </data>
+  <data name="Keys.Hint" xml:space="preserve">
+    <value>Настройки → Сочетания клавиш</value>
+  </data>
+  <data name="Keys.Instructions" xml:space="preserve">
+    <value>Выберите действие и нажмите сочетание клавиш, клавишу F1–F24 или клавишу цифрового блока. Enter и Esc без модификаторов работают только в MyVoice.</value>
+  </data>
+  <data name="Keys.Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Keys.SpeakHint" xml:space="preserve">
+    <value>{0} — озвучить   ·   Shift + Enter — новая строка</value>
+  </data>
+  <data name="Keys.Title" xml:space="preserve">
+    <value>Сочетания клавиш</value>
+  </data>
+
   <data name="Presets.AppOnly" xml:space="preserve">
     <value>Сочетание {0} недоступно. Клавиши действуют только в MyVoice.</value>
   </data>
   <data name="Presets.Assign" xml:space="preserve">
-    <value>Назначить</value>
+    <value>Не назначено</value>
   </data>
   <data name="Presets.Background" xml:space="preserve">
     <value>Использовать сочетания в других приложениях</value>
@@ -409,25 +425,25 @@
     <value>Нажмите…</value>
   </data>
   <data name="Presets.CaptureHint" xml:space="preserve">
-    <value>Esc — отменить. Backspace — удалить сочетание.</value>
+    <value>Tab — отменить. Backspace или Delete — удалить сочетание.</value>
   </data>
   <data name="Presets.Clear" xml:space="preserve">
     <value>Сброс</value>
   </data>
   <data name="Presets.ClearHint" xml:space="preserve">
-    <value>Снять сочетание для фразы {0}</value>
+    <value>Удалить сочетание для «{0}»</value>
   </data>
   <data name="Presets.Conflict" xml:space="preserve">
     <value>Сочетание {0} недоступно. Выберите другое или отключите работу в фоне.</value>
   </data>
   <data name="Presets.Duplicate" xml:space="preserve">
-    <value>Сочетание уже занято фразой {0}. Выберите другое.</value>
+    <value>Это сочетание уже назначено для «{0}». Выберите другое.</value>
   </data>
   <data name="Presets.EmptyPhrase" xml:space="preserve">
     <value>Заполните все поля.</value>
   </data>
   <data name="Presets.Instructions" xml:space="preserve">
-    <value>Нажмите «Назначить» и введите сочетание вроде Ctrl + 1, нажмите функциональную клавишу или клавишу цифрового блока. Фразы без клавиш доступны по щелчку.</value>
+    <value>Измените шесть фраз. Для назначения клавиш откройте вкладку «Сочетания клавиш».</value>
   </data>
   <data name="Presets.ModifierRequired" xml:space="preserve">
     <value>Используйте Ctrl или Alt, функциональную клавишу или цифровой блок.</value>
@@ -438,14 +454,8 @@
   <data name="Presets.ReservedKey" xml:space="preserve">
     <value>Эта клавиша занята. Выберите другую.</value>
   </data>
-  <data name="Presets.Save" xml:space="preserve">
-    <value>Сохранить</value>
-  </data>
-  <data name="Presets.Shortcut" xml:space="preserve">
-    <value>Сочетание</value>
-  </data>
   <data name="Presets.ShortcutHint" xml:space="preserve">
-    <value>Сочетание для фразы {0}, {1}</value>
+    <value>Сочетание для «{0}», {1}</value>
   </data>
   <data name="Presets.WindowsKey" xml:space="preserve">
     <value>Выберите сочетание без клавиши Windows.</value>

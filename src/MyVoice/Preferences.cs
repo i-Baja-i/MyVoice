@@ -21,7 +21,10 @@ namespace MyVoice
         public int ImageStrength = 65;
         public string Rules = DefaultRules;
         public string[] Phrases = Localization.DefaultPhrases("en");
-        public int[] Bindings = new int[PresetCount];
+        // Keep phrase slots first so old six-key profiles load without remapping.
+        internal const int SpeakKey = PresetCount, StopKey = SpeakKey + 1, RepeatKey = SpeakKey + 2,
+            PreviewKey = SpeakKey + 3, HearKey = SpeakKey + 4, PinKey = SpeakKey + 5, BindingCount = PinKey + 1;
+        public int[] Bindings = new int[BindingCount];
         public bool BackgroundKeys;
 
         static readonly string PathName = Path.Combine(
@@ -36,14 +39,7 @@ namespace MyVoice
                     var data = (Preferences)new XmlSerializer(typeof(Preferences)).Deserialize(file);
                     if (data.Phrases == null || data.Phrases.Length != PresetCount || data.Phrases.Any(String.IsNullOrWhiteSpace))
                         data.Phrases = new Preferences().Phrases;
-                    if (data.Bindings == null || data.Bindings.Length != data.Phrases.Length)
-                        data.Bindings = new int[data.Phrases.Length];
-                    for (int i = 0; i < data.Bindings.Length; i++)
-                    {
-                        int code = data.Bindings[i];
-                        if (PresetKeys.Validate(code) != null || Array.IndexOf(data.Bindings, code) != i)
-                            data.Bindings[i] = 0;
-                    }
+                    data.NormalizeBindings();
                     return data;
                 }
             }
@@ -51,6 +47,17 @@ namespace MyVoice
             catch (UnauthorizedAccessException) { }
             catch (InvalidOperationException) { }
             return new Preferences();
+        }
+
+        internal void NormalizeBindings()
+        {
+            Array.Resize(ref Bindings, BindingCount);
+            for (int i = 0; i < Bindings.Length; i++)
+            {
+                int code = Bindings[i];
+                if (PresetKeys.Validate(code) != null || Array.IndexOf(Bindings, code) != i)
+                    Bindings[i] = 0;
+            }
         }
 
         public void Save()

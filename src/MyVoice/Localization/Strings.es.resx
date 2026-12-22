@@ -81,9 +81,6 @@
   <data name="Home.Enqueue" xml:space="preserve">
     <value>Añadir a la cola</value>
   </data>
-  <data name="Home.EnterHint" xml:space="preserve">
-    <value>Enter para hablar   ·   Mayús + Enter para otra línea</value>
-  </data>
   <data name="Home.HearMyself" xml:space="preserve">
     <value>Escucharme</value>
   </data>
@@ -115,19 +112,19 @@
     <value>en cola</value>
   </data>
   <data name="Home.QueueFull" xml:space="preserve">
-    <value>Cola llena. Espera a que termine una frase o pulsa Esc.</value>
+    <value>Cola llena. Espera a que termine una frase o haz clic en Detener.</value>
   </data>
   <data name="Home.Repeat" xml:space="preserve">
     <value>Repetir</value>
   </data>
   <data name="Home.RepeatHint" xml:space="preserve">
-    <value>Repetir la última frase (Ctrl + R)</value>
+    <value>Repetir la última frase</value>
   </data>
   <data name="Home.Speak" xml:space="preserve">
     <value>Hablar</value>
   </data>
   <data name="Home.SpeakHint" xml:space="preserve">
-    <value>Leer el mensaje (Enter)</value>
+    <value>Leer el mensaje</value>
   </data>
   <data name="Home.Speed" xml:space="preserve">
     <value>Ritmo</value>
@@ -136,7 +133,7 @@
     <value>Parar</value>
   </data>
   <data name="Home.StopHint" xml:space="preserve">
-    <value>Detener la voz y vaciar la cola (Esc)</value>
+    <value>Detener la voz y vaciar la cola</value>
   </data>
   <data name="Home.Voice" xml:space="preserve">
     <value>Voz</value>
@@ -276,7 +273,7 @@
     <value>VB-CABLE ya está instalado. Activa CABLE Input y CABLE Output en la configuración de sonido de Windows y pulsa Actualizar.</value>
   </data>
   <data name="Cable.Download" xml:space="preserve">
-    <value>Para llamadas, usa tu propio cable o descarga VB-CABLE de VB-Audio. Se agradecen las donaciones.</value>
+    <value>Para llamadas, usa tu propio cable o descarga VB-CABLE de VB-Audio.</value>
   </data>
   <data name="Cable.Existing" xml:space="preserve">
     <value>VB-CABLE está disponible. El audio de otras aplicaciones que usen este cable también podría oírse en la llamada.</value>
@@ -288,7 +285,7 @@
     <value>Instalar VB-CABLE</value>
   </data>
   <data name="Cable.Optional" xml:space="preserve">
-    <value>Si ya tienes un cable o mezclador, elígelo en Salida. También puedes instalar VB-CABLE de VB-Audio. Se agradecen las donaciones.</value>
+    <value>Si ya tienes un cable o mezclador, elígelo en Salida. También puedes instalar VB-CABLE de VB-Audio.</value>
   </data>
   <data name="Cable.Refresh" xml:space="preserve">
     <value>No se pudo comprobar si tienes VB-CABLE. Actualiza los dispositivos.</value>
@@ -396,11 +393,30 @@
   </data>
 
   <!-- Phrases and keyboard shortcuts -->
+  <data name="Keys.ClearAll" xml:space="preserve">
+    <value>Borrar todo</value>
+  </data>
+  <data name="Keys.Hint" xml:space="preserve">
+    <value>Configura los atajos en Configuración → Atajos de teclado</value>
+  </data>
+  <data name="Keys.Instructions" xml:space="preserve">
+    <value>Elige un atajo y pulsa una combinación o una tecla de función o del teclado numérico. Enter y Esc sin modificar solo funcionan en MyVoice.</value>
+  </data>
+  <data name="Keys.Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Keys.SpeakHint" xml:space="preserve">
+    <value>{0} para hablar   ·   Mayús + Enter para otra línea</value>
+  </data>
+  <data name="Keys.Title" xml:space="preserve">
+    <value>Atajos de teclado</value>
+  </data>
+
   <data name="Presets.AppOnly" xml:space="preserve">
     <value>{0} no está disponible. Los atajos solo funcionan en MyVoice.</value>
   </data>
   <data name="Presets.Assign" xml:space="preserve">
-    <value>Asignar tecla</value>
+    <value>Sin asignar</value>
   </data>
   <data name="Presets.Background" xml:space="preserve">
     <value>Usar los atajos mientras se usan otras aplicaciones</value>
@@ -409,25 +425,25 @@
     <value>Pulsa teclas…</value>
   </data>
   <data name="Presets.CaptureHint" xml:space="preserve">
-    <value>Esc cancela. Retroceso borra el atajo.</value>
+    <value>Tab cancela. Retroceso o Supr borra el atajo.</value>
   </data>
   <data name="Presets.Clear" xml:space="preserve">
     <value>Borrar</value>
   </data>
   <data name="Presets.ClearHint" xml:space="preserve">
-    <value>Borrar atajo de la frase {0}</value>
+    <value>Borrar el atajo de {0}</value>
   </data>
   <data name="Presets.Conflict" xml:space="preserve">
     <value>Windows no permite {0}. Elige otro atajo o desactiva el uso en segundo plano.</value>
   </data>
   <data name="Presets.Duplicate" xml:space="preserve">
-    <value>La frase {0} ya usa este atajo. Elige otro.</value>
+    <value>{0} ya usa este atajo. Elige otro.</value>
   </data>
   <data name="Presets.EmptyPhrase" xml:space="preserve">
     <value>Escribe una frase en cada campo.</value>
   </data>
   <data name="Presets.Instructions" xml:space="preserve">
-    <value>Pulsa «Asignar tecla» y usa una combinación como Ctrl + 1, una tecla de función o del teclado numérico. También puedes pulsar las frases sin atajo.</value>
+    <value>Edita tus seis frases aquí. Ve a Atajos de teclado para asignar teclas.</value>
   </data>
   <data name="Presets.ModifierRequired" xml:space="preserve">
     <value>Usa Ctrl o Alt, una tecla de función o el teclado numérico.</value>
@@ -438,14 +454,8 @@
   <data name="Presets.ReservedKey" xml:space="preserve">
     <value>Esa tecla está reservada. Elige otra.</value>
   </data>
-  <data name="Presets.Save" xml:space="preserve">
-    <value>Guardar frases</value>
-  </data>
-  <data name="Presets.Shortcut" xml:space="preserve">
-    <value>Atajo</value>
-  </data>
   <data name="Presets.ShortcutHint" xml:space="preserve">
-    <value>Atajo de la frase {0}, {1}</value>
+    <value>Atajo de {0}, {1}</value>
   </data>
   <data name="Presets.WindowsKey" xml:space="preserve">
     <value>Elige un atajo sin la tecla Windows.</value>

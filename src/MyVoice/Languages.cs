@@ -44,7 +44,7 @@ namespace MyVoice
                 UpdatePictureLabels(false);
                 foreach (RadioButton swatch in Get<Panel>("Swatches").Children)
                     swatch.Content = TextFor("Themes." + ((Palette)swatch.DataContext).Name);
-                foreach (Button button in clearKeys) button.Content = TextFor("Presets.Clear");
+                UpdateKeyHints();
                 ShowPacks();
                 Label("PackNotice").Text = "";
             };

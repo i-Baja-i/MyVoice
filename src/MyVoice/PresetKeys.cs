@@ -29,7 +29,8 @@ namespace MyVoice
             if (code == 0) return "";
             var key = KeyInterop.KeyFromVirtualKey(code & 0xffff);
             var mods = (ModifierKeys)(code >> 16);
-            string name = key >= Key.D0 && key <= Key.D9 ? (key - Key.D0).ToString() :
+            string name = key == Key.Return ? "Enter" : key == Key.Escape ? "Esc" :
+                key >= Key.D0 && key <= Key.D9 ? (key - Key.D0).ToString() :
                 key >= Key.NumPad0 && key <= Key.NumPad9 ? "Num " + (key - Key.NumPad0) :
                 new KeyConverter().ConvertToInvariantString(key);
             return ((mods & ModifierKeys.Control) != 0 ? "Ctrl+" : "") +
@@ -43,18 +44,24 @@ namespace MyVoice
                    key == Key.LeftShift || key == Key.RightShift || key == Key.LWin || key == Key.RWin;
         }
 
+        // Never reserve plain Enter or Escape system-wide, even with background shortcuts on.
+        public static bool LocalOnly(int code)
+        {
+            return code == Code(Key.Return, ModifierKeys.None) || code == Code(Key.Escape, ModifierKeys.None);
+        }
+
         public static string Validate(int code)
         {
-            if (code == 0) return null;
+            if (code == 0 || LocalOnly(code)) return null;
             int vk = code & 0xffff;
             if (vk < 1 || vk > 254 || (code >> 16) < 0 || (code >> 16) > 7)
                 return "Presets.WindowsKey";
             var key = KeyInterop.KeyFromVirtualKey(vk);
             var mods = (ModifierKeys)(code >> 16);
-            if (key == Key.None || Modifier(key) || key == Key.Escape || key == Key.Tab ||
-                key == Key.Return || key == Key.Back || key == Key.Delete ||
+            if (key == Key.None || Modifier(key) || key == Key.Tab ||
+                key == Key.Back || key == Key.Delete ||
                 (key == Key.F4 && mods == ModifierKeys.Alt) ||
-                (mods == ModifierKeys.Control && (key == Key.R || key == Key.C || key == Key.A ||
+                (mods == ModifierKeys.Control && (key == Key.C || key == Key.A ||
                   key == Key.V || key == Key.X || key == Key.Z || key == Key.Y)))
                 return "Presets.ReservedKey";
             if ((mods & (ModifierKeys.Control | ModifierKeys.Alt)) == 0 &&
@@ -77,7 +84,7 @@ namespace MyVoice
             for (int i = 0; i < codes.Length; i++)
             {
                 int code = codes[i];
-                if (code == 0) continue;
+                if (code == 0 || LocalOnly(code)) continue;
                 if (!RegisterHotKey(source.Handle, FirstId + i, NoRepeat | (code >> 16), code & 0xffff))
                 {
                     Clear();

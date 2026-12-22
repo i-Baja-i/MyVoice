@@ -49,7 +49,7 @@ namespace MyVoice
                 else SystemCommands.MaximizeWindow(Window);
             });
             Click("Close", () => SystemCommands.CloseWindow(Window));
-            Click("Pin", () => { prefs.Pin = !prefs.Pin; UpdatePin(); });
+            Click("Pin", TogglePin);
 
             // Use the width of the actual translated menu, including the Settings icon.
             var slot = Get<Grid>("MenuSlot");
@@ -80,12 +80,18 @@ namespace MyVoice
             return new Thickness(frame / System.Windows.Media.VisualTreeHelper.GetDpi(Window).DpiScaleX);
         }
 
+        void TogglePin()
+        {
+            prefs.Pin = !prefs.Pin;
+            UpdatePin();
+        }
+
         void UpdatePin()
         {
             Window.Topmost = prefs.Pin;
             var pin = Button("Pin");
             AutomationProperties.SetName(pin, TextFor(prefs.Pin ? "Header.Unpin" : "Header.Pin"));
-            pin.ToolTip = TextFor(prefs.Pin ? "Header.Unpin" : "Header.PinHint");
+            pin.ToolTip = KeyTip(pin, Preferences.PinKey, TextFor(prefs.Pin ? "Header.Unpin" : "Header.PinHint"));
             pin.SetResourceReference(Control.ForegroundProperty, prefs.Pin ? "Accent" : "Ink");
             Label("PinIcon").Text = prefs.Pin ? "\uE77A" : "\uE718";
         }

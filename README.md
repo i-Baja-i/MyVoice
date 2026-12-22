@@ -1,6 +1,6 @@
 # MyVoice
 
-Type a message and press **Enter** to speak in a call or hear it on your PC. MyVoice runs offline on Windows x64 with 22 voice options in English, Japanese, Russian and Spanish.
+Type a message and click **Speak** to send it to a call or hear it on your PC. MyVoice runs offline on Windows x64 with 22 voice options in English, Japanese, Russian and Spanish.
 
 ## Get started
 
@@ -29,6 +29,7 @@ Thanks to [VB-Audio](https://www.vb-cable.com/) for making VB-CABLE. It’s dona
 
 ## More help
 
+- **Settings → Keybindings** lets you assign shortcuts for playback, monitoring, pinning and all six phrases. New profiles start with no shortcuts.
 - [Quick guide](Start%20here.txt) covers shortcuts, presets, pronunciation and adding Piper voices.
 - MyVoice requires .NET Framework 4.8 and the [Microsoft Visual C++ x64 runtime](https://aka.ms/vc14/vc_redist.x64.exe).
 - **Building from source?** Follow [BUILDING.md](BUILDING.md), open [MyVoice.sln](MyVoice.sln) in Visual Studio, select **Debug | x64** and press **F5**. Local builds link to [VB-Audio](https://vb-audio.com/Cable/index.htm) for the driver.
